@@ -1,0 +1,10 @@
+<window name="channel">
+  <!-- The look is in PyjamaTube.xml. -->
+  <defaultcontrol>11</defaultcontrol>
+  <background>
+    <include content="Backdrop"/>
+  </background>
+  <controls>
+    <include content="ChannelPage"/>
+  </controls>
+</window>

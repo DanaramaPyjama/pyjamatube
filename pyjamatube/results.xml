@@ -1,0 +1,10 @@
+<window name="results">
+  <!-- The look is in PyjamaTube.xml. -->
+  <defaultcontrol>11</defaultcontrol>
+  <background>
+    <include content="Backdrop"/>
+  </background>
+  <controls>
+    <include content="ResultsPage"/>
+  </controls>
+</window>

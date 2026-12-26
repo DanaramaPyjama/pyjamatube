@@ -1,0 +1,16 @@
+<colors>
+  <color name="background">FF000000</color>
+  <color name="none">00000000</color>
+  <color name="text">FFFFFFFF</color>
+  <color name="grey">B8FFFFFF</color>
+  <color name="focus">FFFFFFFF</color>
+  <color name="onfocus">FF000000</color>
+  <color name="fill">26FFFFFF</color>
+  <color name="card">FF2B2D35</color>
+  <color name="tileglow">F2FFFFFF</color>
+  <color name="tileedge">D9FFFFFF</color>
+  <color name="pill">B3101115</color>
+  <color name="bar">FFFFFFFF</color>
+  <color name="track">59FFFFFF</color>
+  <color name="red">FFB00020</color>
+</colors>

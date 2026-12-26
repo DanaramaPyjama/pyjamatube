@@ -1,0 +1,10 @@
+<window name="main">
+  <!-- The look is in PyjamaTube.xml. -->
+  <defaultcontrol>41</defaultcontrol>
+  <background>
+    <include content="Backdrop"/>
+  </background>
+  <controls>
+    <include content="MainPage"/>
+  </controls>
+</window>

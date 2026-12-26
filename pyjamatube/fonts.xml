@@ -1,0 +1,8 @@
+<fonts>
+  <font name="hero" size="38" weight="bold"/>
+  <font name="headline" size="40" weight="bold"/>
+  <font name="heading" size="31" weight="bold"/>
+  <font name="body" size="28" weight="regular"/>
+  <font name="small" size="23" weight="regular"/>
+  <font name="tiny" size="20" weight="regular"/>
+</fonts>

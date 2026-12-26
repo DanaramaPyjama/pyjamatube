@@ -1,0 +1,24 @@
+<addon id="pyjamatube" name="PyjamaTube" version="1.0" author="DanaramaPyjama" api="1">
+  <summary>Follow YouTube channels without an account, and play their videos in Realfin.</summary>
+  <tab window="main" icon="play" label="PyjamaTube"/>
+  <row list="home" title="YouTube" style="landscape"/>
+  <setting id="shorts" type="bool" label="Show Shorts" default="false"/>
+  <setting id="homewait" type="choice" label="YouTube row delay on Home" default="3500">
+    <option value="0" label="None"/>
+    <option value="1000" label="1 second"/>
+    <option value="2000" label="2 seconds"/>
+    <option value="3500" label="3.5 seconds"/>
+    <option value="5000" label="5 seconds"/>
+    <option value="7500" label="7.5 seconds"/>
+    <option value="10000" label="10 seconds"/>
+  </setting>
+  <permissions>
+    <web>www.youtube.com</web>
+    <web>*.googlevideo.com</web>
+    <web>i.ytimg.com</web>
+    <web>yt3.ggpht.com</web>
+    <web>yt3.googleusercontent.com</web>
+    <playback/>
+    <watching/>
+  </permissions>
+</addon>
