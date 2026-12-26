@@ -4,6 +4,12 @@ An add-on for Realfin, the Jellyfin client for Android TV. Follow YouTube channe
 
 By DanaramaPyjama. Not made by or connected to YouTube or Google.
 
+![A grid of the newest videos from followed channels](images/newest-videos.jpg)
+*The newest videos from every channel you follow*
+
+![A YouTube row on Realfin's Home, with the selected video in the background](images/home-row.jpg)
+*The row on Home, shown in the [Skimpy Pyjamas](https://github.com/DanaramaPyjama/skimpy-pyjamas) skin*
+
 ## Setting it up
 
 1. **Add it.** Settings > Add-ons > Get More Add-ons > Add from a Link, and type `DanaramaPyjama/pyjamatube`.
