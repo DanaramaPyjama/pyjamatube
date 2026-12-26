@@ -36,7 +36,7 @@
           <control type="group">
             <width>570</width>
             <height>321</height>
-            <animation type="Conditional" condition="!String.IsEmpty(Addon.Info(cast.beat))" effect="fade" start="100" end="30" time="1200" tween="quadratic" easing="inout"/>
+            <animation type="Conditional" condition="!String.IsEmpty(Addon.Info(skimpyextras.beat))" effect="fade" start="100" end="30" time="1200" tween="quadratic" easing="inout"/>
             <control type="image">
               <width>570</width>
               <height>321</height>
