@@ -1,0 +1,10 @@
+<window name="more">
+  <!-- The look is in PyjamaTube.xml. This one opens over a video. -->
+  <defaultcontrol>51</defaultcontrol>
+  <background>
+    <include content="MoreShade"/>
+  </background>
+  <controls>
+    <include content="MorePage"/>
+  </controls>
+</window>

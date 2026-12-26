@@ -1,7 +1,14 @@
-<addon id="pyjamatube" name="PyjamaTube" version="1.0" author="DanaramaPyjama" api="1">
+<addon id="pyjamatube" name="PyjamaTube" version="1.2" author="DanaramaPyjama" api="1">
   <summary>Follow YouTube channels without an account, and play their videos in Realfin.</summary>
   <tab window="main" icon="play" label="PyjamaTube"/>
   <row list="home" title="YouTube" style="landscape"/>
+  <player id="more" label="More Videos" icon="button-more.png"/>
+  <setting id="sponsors" type="choice" label="Skip sponsors (SponsorBlock)" default="off">
+    <option value="off" label="Off"/>
+    <option value="sponsor" label="Sponsors"/>
+    <option value="more" label="Sponsors, self-promotion and reminders to subscribe"/>
+  </setting>
+  <setting id="messages" type="bool" label="Show messages (opening, skipped)" default="true"/>
   <setting id="shorts" type="bool" label="Show Shorts" default="false"/>
   <setting id="homewait" type="choice" label="YouTube row delay on Home" default="3500">
     <option value="0" label="None"/>
@@ -18,6 +25,7 @@
     <web>i.ytimg.com</web>
     <web>yt3.ggpht.com</web>
     <web>yt3.googleusercontent.com</web>
+    <web>sponsor.ajay.app</web>
     <playback/>
     <watching/>
   </permissions>

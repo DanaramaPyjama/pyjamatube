@@ -596,4 +596,188 @@
     </definition>
   </include>
 
+
+  <!-- More from this channel: a strip down the right, over the video. Newest at the top. -->
+  <include name="MoreShade">
+    <definition>
+      <control type="gradient">
+        <left>1100</left>
+        <width>820</width>
+        <height>1080</height>
+        <direction>right</direction>
+        <from>none</from>
+        <to>strip</to>
+      </control>
+    </definition>
+  </include>
+  <include name="MorePage">
+    <definition>
+      <control type="label">
+        <left>1458</left>
+        <top>44</top>
+        <width>414</width>
+        <height>44</height>
+        <aligny>center</aligny>
+        <font>heading</font>
+        <scroll>true</scroll>
+        <label>$INFO[Addon.Info(morename)]</label>
+      </control>
+      <!-- Loading, or why there's nothing. It holds the highlight until the list has something in it. -->
+      <control type="button" id="52">
+        <left>1446</left>
+        <top>110</top>
+        <width>426</width>
+        <height>90</height>
+        <color>none</color>
+        <focuscolor>none</focuscolor>
+        <visible>String.IsEmpty(Addon.Info(hasmore))</visible>
+        <onup>noop</onup>
+        <ondown>noop</ondown>
+        <onleft>noop</onleft>
+        <onright>noop</onright>
+        <onclick>Back</onclick>
+      </control>
+      <control type="textbox">
+        <left>1458</left>
+        <top>110</top>
+        <width>414</width>
+        <height>120</height>
+        <font>small</font>
+        <textcolor>grey</textcolor>
+        <maxlines>3</maxlines>
+        <label>$INFO[Addon.Info(morenote)]</label>
+        <visible>String.IsEmpty(Addon.Info(hasmore))</visible>
+      </control>
+      <control type="list" id="51">
+        <left>1400</left>
+        <top>100</top>
+        <width>520</width>
+        <height>980</height>
+        <orientation>vertical</orientation>
+        <content>Addon(more)</content>
+        <itemgap>0</itemgap>
+        <padding start="0" end="60"/>
+        <scrolltime>250</scrolltime>
+        <visible>!String.IsEmpty(Addon.Info(hasmore))</visible>
+        <onup>noop</onup>
+        <ondown>noop</ondown>
+        <onleft>noop</onleft>
+        <onright>noop</onright>
+        <itemlayout width="520" height="370">
+          <include content="StripCard"/>
+        </itemlayout>
+      </control>
+    </definition>
+  </include>
+  <!-- One video in the strip: 400 x 225, with its title and age below. -->
+  <include name="StripCard">
+    <definition>
+      <control type="group">
+        <left>58</left>
+        <top>30</top>
+        <width>414</width>
+        <height>330</height>
+        <control type="group">
+          <width>400</width>
+          <height>225</height>
+          <visible>ListItem.HasFocus</visible>
+          <animation type="Focus" effect="fade" start="0" end="100" time="240"/>
+          <control type="group">
+            <width>400</width>
+            <height>225</height>
+            <animation type="Conditional" condition="!String.IsEmpty(Addon.Info(skimpyextras.beat))" effect="fade" start="100" end="30" time="1200" tween="quadratic" easing="inout"/>
+            <control type="image">
+              <width>400</width>
+              <height>225</height>
+              <radius>10</radius>
+              <shadow blur="30" y="0">tileglow</shadow>
+            </control>
+            <control type="image">
+              <width>400</width>
+              <height>225</height>
+              <radius>10</radius>
+              <shadow blur="5" y="0">tileedge</shadow>
+            </control>
+          </control>
+        </control>
+        <control type="image">
+          <width>400</width>
+          <height>225</height>
+          <radius>10</radius>
+          <color>card</color>
+          <texture>$INFO[ListItem.Art(thumb)]</texture>
+          <aspectratio>scale</aspectratio>
+          <fadetime>200</fadetime>
+        </control>
+        <control type="grouplist">
+          <left>10</left>
+          <top>10</top>
+          <width>auto</width>
+          <height>32</height>
+          <radius>16</radius>
+          <color>pill</color>
+          <orientation>horizontal</orientation>
+          <padding start="12" end="12"/>
+          <visible>!String.IsEmpty(ListItem.Meta)</visible>
+          <control type="label">
+            <width>auto</width>
+            <height>32</height>
+            <aligny>center</aligny>
+            <font>tiny</font>
+            <textcolor>text</textcolor>
+            <label>$INFO[ListItem.Meta]</label>
+          </control>
+        </control>
+        <control type="group">
+          <left>358</left>
+          <top>10</top>
+          <width>32</width>
+          <height>32</height>
+          <visible>String.IsEqual(ListItem.Badge,watched)</visible>
+          <control type="image">
+            <width>32</width>
+            <height>32</height>
+            <radius>16</radius>
+            <color>text</color>
+          </control>
+          <control type="icon">
+            <left>7</left>
+            <top>7</top>
+            <width>18</width>
+            <height>18</height>
+            <icon size="18">check</icon>
+            <color>onfocus</color>
+          </control>
+        </control>
+        <control type="progress">
+          <left>14</left>
+          <top>215</top>
+          <width>372</width>
+          <height>4</height>
+          <radius>2</radius>
+          <color>bar</color>
+          <trackcolor>track</trackcolor>
+          <visible>ListItem.IsResumable</visible>
+        </control>
+        <control type="textbox">
+          <top>234</top>
+          <width>400</width>
+          <height>60</height>
+          <font>small</font>
+          <maxlines>2</maxlines>
+          <textcolor>text</textcolor>
+          <label>$INFO[ListItem.Title]</label>
+        </control>
+        <control type="label">
+          <top>296</top>
+          <width>400</width>
+          <height>28</height>
+          <aligny>center</aligny>
+          <font>tiny</font>
+          <textcolor>grey</textcolor>
+          <label>$INFO[ListItem.Label2]</label>
+        </control>
+      </control>
+    </definition>
+  </include>
 </includes>

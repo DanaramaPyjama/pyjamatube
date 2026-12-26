@@ -24,6 +24,8 @@ You can also type a YouTube link into Search to play it.
 - **Newest videos** from every channel you follow, in one grid.
 - **A YouTube row on Home** with the 20 newest you haven't watched. You can turn it off.
 - **Resume and watched marks**, kept on this device. Hold OK on a video to change them.
+- **More from this channel**, in a strip over the video, newest first. Press the More Videos button in the player.
+- **Sponsor skipping**, if you turn it on.
 - **Subtitles** in English and the video's own language, when YouTube provides them.
 
 ## Settings
@@ -39,6 +41,8 @@ The cog on PyjamaTube's page has:
 
 In Settings > Add-ons > PyjamaTube:
 
+- **Skip sponsors** starts off. It can skip just sponsors, or self-promotion and reminders to subscribe as well. The times come from [SponsorBlock](https://sponsor.ajay.app), where viewers send them in, so not every video has them. It's told a short code that many videos share, not which one you're watching. To see something it skipped, go back, and it won't skip it again.
+- **Show messages** starts on. Turn it off to hide the short messages when a video opens or a sponsor is skipped. You'll still be told if something goes wrong.
 - **Show Shorts** starts off.
 - **YouTube row delay on Home** starts at 3.5 seconds. If Home opens scrolled down to the YouTube row, choose a longer delay. It takes effect the next time Realfin starts.
 
@@ -67,6 +71,8 @@ PyjamaTube has its own pages, so it works in any skin with no changes. These mak
 | Show the newest videos on a page of yours | `<content>Addon(pyjamatube.latest)</content>` |
 | Check for new videos | `RunScript(pyjamatube.refresh)` |
 | Know that an add-on's video is playing | `!Player.IsLibraryItem` |
+| Know that it's one of PyjamaTube's | `!String.IsEmpty(Addon.Info(pyjamatube.playing))` |
+| Open more from the same channel, over the video | `RunScript(pyjamatube.more)` |
 
 ## Home
 
@@ -88,7 +94,16 @@ The row on Home is a normal row called `YouTube`, so your `home` window already 
 
 ## Realfin's player
 
-Videos play in Realfin's own player, with its usual controls, qualities and subtitles, so the `player` window needs nothing added. But hide anything that only makes sense for a title in the library, such as a cast list or an MDBList button:
+Videos play in Realfin's own player, with its usual controls, qualities and subtitles. Realfin's built-in player gets a More Videos button by itself. If your skin has its own `player` window, add one:
+
+```xml
+<control type="button" id="611">
+  <visible>!Player.IsLibraryItem + !String.IsEmpty(Addon.Info(pyjamatube.playing))</visible>
+  <onclick>RunScript(pyjamatube.more)</onclick>
+</control>
+```
+
+Also hide anything that only makes sense for a title in the library, such as a cast list or an MDBList button:
 
 ```xml
 <visible>Player.IsLibraryItem</visible>
@@ -106,7 +121,7 @@ The channels and settings menus are Realfin's own, so your `contextmenu` window 
 
 ## Its pages
 
-A skin can replace any of its three pages, and the add-on doesn't need to change. Name a window `addon.pyjamatube.main`, `.results` or `.channel`. Pages you leave alone keep the add-on's look.
+A skin can replace any of its four pages, and the add-on doesn't need to change. Name a window `addon.pyjamatube.main`, `.results`, `.channel` or `.more`. Pages you leave alone keep the add-on's look.
 
 [THEMING.md](pyjamatube/THEMING.md) lists what each page can show. For a finished one, see [`PyjamaTube.xml`](https://github.com/DanaramaPyjama/skimpy-pyjamas/blob/main/skimpy-pyjamas/PyjamaTube.xml) in Skimpy Pyjamas.
 
@@ -115,3 +130,5 @@ A skin can replace any of its three pages, and the add-on doesn't need to change
 ## Licence
 
 GNU AGPL v3, in [LICENSE](LICENSE). The way it asks YouTube for a video follows [AIOStreams](https://github.com/Viren070/AIOStreams), which has the same licence.
+
+Uses SponsorBlock data licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) from <https://sponsor.ajay.app/>.

@@ -13,4 +13,5 @@
   <color name="bar">FFFFFFFF</color>
   <color name="track">59FFFFFF</color>
   <color name="red">FFB00020</color>
+  <color name="strip">F2000000</color>
 </colors>

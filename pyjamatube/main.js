@@ -1,4 +1,4 @@
-// PyjamaTube 1.0: follow YouTube channels without an account, and play their videos in Realfin.
+// PyjamaTube 1.1: follow YouTube channels without an account, and play their videos in Realfin.
 // Asking YouTube for a video follows AIOStreams (github.com/Viren070/AIOStreams, packages/web/src/lib/hosts/youtube.ts),
 // which is under the GNU AGPL v3, so this add-on is too.
 const FRESH = 15 * 60000, PER_CHANNEL = 15, LATEST = 100;
@@ -325,39 +325,124 @@ async function playlist(v) {
   const quoted = (x) => clean(x).replace(/["\r\n]/g, " "), about = best.line.replace(/,(?:SUBTITLES|CLOSED-CAPTIONS)=(?:"[^"]*"|[^,]*)/g, "");
   return ["#EXTM3U", "#EXT-X-INDEPENDENT-SEGMENTS"].concat(sound ? '#EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID="' + field(best.line, "AUDIO") + '",NAME="' + (quoted(field(sound, "NAME")) || "Sound") + '",' + (field(sound, "LANGUAGE") ? 'LANGUAGE="' + quoted(field(sound, "LANGUAGE")) + '",' : "") + 'DEFAULT=YES,AUTOSELECT=YES,URI="' + whole(field(sound, "URI"), v.url) + '"' : [], about, best.url).join("\n") + "\n";
 }
+// ---------- Skipping sponsors, with SponsorBlock (sponsor.ajay.app): times sent in by its users, under CC BY-NC-SA 4.0
+// It's only told the first 4 characters of a scrambled form (SHA-256) of the video's ID, which many videos share, so it can't tell which one is playing.
+const SKIPS = { sponsor: "a sponsor", selfpromo: "some self-promotion", interaction: "a reminder to subscribe" };
+const SKIPPING = { sponsor: ["sponsor"], more: ["sponsor", "selfpromo", "interaction"] };
+function sha256(text) {
+  const primes = []; for (let n = 2; primes.length < 64; n++) if (primes.every((p) => n % p)) primes.push(n);
+  const part = (x) => ((x - Math.floor(x)) * 4294967296) | 0, K = primes.map((p) => part(Math.cbrt(p))), H = primes.slice(0, 8).map((p) => part(Math.sqrt(p)));
+  const turn = (x, n) => (x >>> n) | (x << (32 - n)), size = ((text.length + 8) >> 6) + 1, w = new Array(size * 16).fill(0);
+  for (let i = 0; i < text.length; i++) w[i >> 2] |= text.charCodeAt(i) << (24 - (i % 4) * 8);
+  w[text.length >> 2] |= 0x80 << (24 - (text.length % 4) * 8); w[size * 16 - 1] = text.length * 8;
+  for (let b = 0; b < size; b++) {
+    const m = w.slice(b * 16, b * 16 + 16), s = H.slice();
+    for (let i = 0; i < 64; i++) {
+      if (i > 15) { const x = m[i - 15], y = m[i - 2]; m[i] = (m[i - 16] + (turn(x, 7) ^ turn(x, 18) ^ (x >>> 3)) + m[i - 7] + (turn(y, 17) ^ turn(y, 19) ^ (y >>> 10))) | 0; }
+      const one = (s[7] + (turn(s[4], 6) ^ turn(s[4], 11) ^ turn(s[4], 25)) + ((s[4] & s[5]) ^ (~s[4] & s[6])) + K[i] + m[i]) | 0;
+      const two = ((turn(s[0], 2) ^ turn(s[0], 13) ^ turn(s[0], 22)) + ((s[0] & s[1]) ^ (s[0] & s[2]) ^ (s[1] & s[2]))) | 0;
+      s.pop(); s.unshift((one + two) | 0); s[4] = (s[4] + one) | 0;
+    }
+    s.forEach((x, i) => { H[i] = (H[i] + x) | 0; });
+  }
+  return H.map((x) => (x >>> 0).toString(16).padStart(8, "0")).join("");
+}
+async function sponsors(id, dur) {
+  const wanted = SKIPPING[app.settings.get("sponsors")];
+  if (!wanted || !app.player) return [];
+  const q = (x) => encodeURIComponent(JSON.stringify(x));
+  const r = await fetch("https://sponsor.ajay.app/api/skipSegments/" + sha256(id).slice(0, 4) + "?categories=" + q(wanted) + "&actionTypes=" + q(["skip"]));
+  if (r.status === 404) return [];                   // nobody has sent any in
+  if (r.status !== 200) throw new Error("SponsorBlock answered " + r.status);
+  const mine = (await r.json()).find((x) => x.videoID === id), out = [];
+  ((mine && mine.segments) || []).filter((s) => s.segment && s.segment[1] - s.segment[0] > 1 && wanted.includes(s.category))
+    .filter((s) => !(s.videoDuration > 0 && dur > 0 && Math.abs(s.videoDuration - dur) > 3))      // the video has been edited since, so the times are wrong
+    .sort((a, b) => a.segment[0] - b.segment[0]).forEach((s) => {
+      const last = out[out.length - 1], from = s.segment[0], to = dur > 0 ? Math.min(s.segment[1], dur - 1) : s.segment[1];
+      if (last && from <= last.to + 1) last.to = Math.max(last.to, to); else out.push({ from, to, what: SKIPS[s.category], done: false });
+    });
+  return out;
+}
+// Realfin only says where the video is every 10 seconds or so, and whenever something changes. In between, this keeps time itself.
+let skipTimer = null, seen = { pos: 0, at: 0, state: "" };
+function planSkip() {
+  if (skipTimer !== null) clearTimeout(skipTimer);
+  skipTimer = null;
+  if (!playing || !playing.skips || seen.state !== "playing") return;
+  const pos = seen.pos + (Date.now() - seen.at) / 1000, next = playing.skips.find((s) => !s.done && s.to > pos + 1);
+  if (!next) return;
+  skipTimer = setTimeout(() => {
+    skipTimer = null; next.done = true;              // once only, so going back to watch it works
+    try { app.player.seek(next.to); say("Skipped " + next.what); seen = { pos: next.to, at: Date.now(), state: "playing" }; } catch (x) { try { console.log("PyjamaTube couldn't skip: " + why(x)); } catch (_) {} }
+    planSkip();
+  }, Math.max(0, (next.from - pos) * 1000));
+}
+
 let playing = null, starting = false;
+function nowPlaying(x) { playing = x; app.set("playing", x ? "yes" : ""); if (!x) planSkip(); }
 async function play(v, fromStart) {
   if (starting) return;
   starting = true;
   try {
     await loaded;
-    app.toast("Opening " + (v.title || "the video") + "…");
+    say("Opening " + (v.title || "the video") + "…");
     const found = await find(v.id);
+    const skips = sponsors(v.id, found.dur).catch((x) => { try { console.log("PyjamaTube: no sponsor times: " + why(x)); } catch (_) {} return []; });
     const [list, subs] = await Promise.all([playlist(found), Promise.race([subtitles(found).catch(() => []), new Promise((r) => setTimeout(() => r([]), 4000))])]);
     const h = history[v.id], from = !fromStart && halfway(h) ? Math.max(0, Math.floor(h.pos - 5)) : 0;
     const what = { playlist: list, title: found.title || v.title, subtitle: found.channel || v.channel, headers: { "User-Agent": AGENT } };
     if (subs.length) what.subtitles = subs;
     if (from) what.from = from;
-    playing = { id: v.id, title: what.title, channel: what.subtitle, cid: found.cid || v.cid, dur: found.dur, from, saved: 0 };
-    try { await app.play(what); } catch (x) { playing = null; throw x; }
+    if (playing) saveHistory();                      // one video straight after another
+    const mine = { id: v.id, title: what.title, channel: what.subtitle, cid: found.cid || v.cid, dur: found.dur, from, saved: 0, since: Date.now() };
+    seen = { pos: 0, at: 0, state: "" }; nowPlaying(mine); planSkip();
+    skips.then((s) => { mine.skips = s; if (playing === mine) planSkip(); });
+    try { await app.play(what); } catch (x) { if (playing === mine) nowPlaying(null); throw x; }
+    later(() => { if (playing === mine) others().catch(() => {}); }, 5000);      // so the strip is ready when it's asked for
   } catch (x) { app.toast("Couldn't play it: " + why(x)); }
   starting = false;
 }
 app.on("playback", (e) => {
   if (!e || !playing) return;
-  if (clean(e.title) !== clean(playing.title)) { if (e.state === "playing") playing = null; return; }
+  if (clean(e.title) !== clean(playing.title)) { if (e.state === "playing" && Date.now() - playing.since > 15000) nowPlaying(null); return; }      // not ours. Just after starting, it can still be the video before
   const pos = Number(e.position) || 0, dur = Number(e.duration) || playing.dur, stopped = e.state === "stopped";
+  seen = { pos, at: Date.now(), state: e.state }; planSkip();
   if (pos > 5 && dur > 0) {
     const done = pos > dur * 0.95 || (dur - pos < 15 && pos > dur / 2);
     history[playing.id] = { title: playing.title, channel: playing.channel, cid: playing.cid, pos: done ? 0 : pos, dur, at: Date.now(), done };
     if (stopped || e.state === "paused" || Date.now() - playing.saved > 25000) { playing.saved = Date.now(); saveHistory(); }
   }
-  if (stopped) { saveHistory(); playing = null; redraw(); }
+  if (stopped) { saveHistory(); nowPlaying(null); redraw(); }
+});
+
+// ---------- More from this channel, in a strip over the video
+let more = [];
+const strips = {};                                  // { channel: { at, videos } }
+app.list("more", () => more.map((v) => card(v, { inChannel: true })), { style: "landscape", onSelect: pick(() => more) });
+async function others() {
+  const now = playing;
+  if (!now || !now.cid) return everything.slice(0, 40);
+  const had = strips[now.cid];
+  if (!had || Date.now() - had.at > FRESH) strips[now.cid] = { at: Date.now(), videos: await channelPage({ id: now.cid, name: now.channel, pic: "" }) };
+  return strips[now.cid].videos.filter((v) => v.id !== now.id);      // newest first, as YouTube lists them
+}
+// From a skin's button, or our own in Realfin's player. With something else playing, it shows the newest from every channel.
+app.on("more", async () => {
+  await loaded;
+  const now = playing, show = (list, note) => { more = list; app.set("hasmore", list.length ? "yes" : ""); app.set("morenote", note); app.refresh("more"); };
+  app.set("morename", now && now.cid ? now.channel || "This channel" : "Newest videos");
+  const asked = others().then((list) => show(list, list.length ? "" : now ? "Nothing else from this channel." : "Follow some channels in PyjamaTube first."), (x) => show([], "Couldn't load the videos: " + why(x)));
+  show([], "Loading the videos…");
+  await Promise.race([asked, new Promise((r) => setTimeout(r, 2500))]);      // open it with the videos in place if they come quickly
+  app.open("more");
 });
 
 app.on("open", () => { refresh(); });
 app.on("refresh", () => { refresh(); });            // for skins that show the videos on their own pages
 app.on("setting", (name) => { if (!name || name === "shorts" || (name && name.id === "shorts")) refresh(true); });
-["status", "query", "resultsnote", "channelnote", "any", "hasfollowed", "haschannels", "hasvideos", "haschannelvideos", "following"].forEach((n) => app.set(n, ""));
+["status", "query", "resultsnote", "channelnote", "any", "hasfollowed", "haschannels", "hasvideos", "haschannelvideos", "following", "playing", "hasmore", "morenote", "morename"].forEach((n) => app.set(n, ""));
 app.set("followtext", "Follow");
 loaded.then(() => { redraw(); app.set("ready", "yes"); });
+
+// Messages that only say what's happening can be turned off. Ones that say something went wrong always show.
+function say(text) { if (String(app.settings.get("messages")) !== "false") app.toast(text); }
