@@ -1,4 +1,4 @@
-// PyjamaTube 1.3: follow YouTube channels without an account, and play their videos in Realfin.
+// PyjamaTube 1.4: follow YouTube channels without an account, and play their videos in Realfin.
 // Asking YouTube for a video follows AIOStreams (github.com/Viren070/AIOStreams, packages/web/src/lib/hosts/youtube.ts),
 // which is under the GNU AGPL v3, so this add-on is too.
 const FRESH = 15 * 60000, PER_CHANNEL = 15, LATEST = 100;
@@ -300,8 +300,12 @@ async function subtitles(v) {
   try { console.log("PyjamaTube subtitles: " + all.length + " listed" + got.map((g) => ", " + g.name + (g.vtt ? " ok" : " failed (" + (g.why || "empty") + ")")).join("")); } catch (_) {}
   return got.filter((g) => g.vtt).map((g) => ({ title: g.name, language: g.lang, text: g.vtt }));
 }
+// YouTube sometimes lists addresses that lead nowhere (404). This is what one answers, or 0 if it doesn't.
+async function answer(url) { try { return (await fetch(url, { headers: { "User-Agent": AGENT } })).status; } catch (_) { return 0; } }
+const dead = (status) => status === 404 || status === 410 || status === 403;
 // A playlist with only the picture and sound that were chosen, for Realfin to play straight from YouTube.
-async function playlist(v) {
+// "last" is for the second try, when it's worth looking for any other version that works.
+async function playlist(v, last) {
   const lines = (await text(v.url)).split(/\r?\n/), all = [], sounds = [];
   lines.forEach((line, i) => {
     if (line.startsWith("#EXT-X-STREAM-INF:")) {
@@ -315,13 +319,31 @@ async function playlist(v) {
   // Biggest first, then HDR if it's wanted, then H.264, which is the lightest to play.
   const fits = all.filter((x) => prefs.hdr || !x.hdr).sort((a, b) => b.size - a.size || b.hdr - a.hdr || b.h264 - a.h264 || b.rate - a.rate);
   if (!fits.length) throw new Error("there's no version the TV can play");
-  const best = fits.find((x) => x.size <= prefs.size + 8) || fits[fits.length - 1];
+  let best = fits.find((x) => x.size <= prefs.size + 8) || fits[fits.length - 1];
   const group = sounds.filter((l) => field(l, "GROUP-ID") === field(best.line, "AUDIO")), speaks = (l, w) => w && field(l, "LANGUAGE").toLowerCase().split("-")[0] === w.toLowerCase().split("-")[0];
-  const sound = (prefs.sound !== "original" && group.find((l) => speaks(l, prefs.sound))) || group.find((l) => v.language && field(l, "LANGUAGE") === v.language) || group.find((l) => speaks(l, v.language)) || group.find((l) => field(l, "DEFAULT") === "YES") || group[0];
+  let sound = (prefs.sound !== "original" && group.find((l) => speaks(l, prefs.sound))) || group.find((l) => v.language && field(l, "LANGUAGE") === v.language) || group.find((l) => speaks(l, v.language)) || group.find((l) => field(l, "DEFAULT") === "YES") || group[0];
   try {
     console.log("PyjamaTube offered: " + all.map((x) => x.size + (x.h264 ? " h264" : " vp9") + (x.hdr ? " hdr" : "")).join(", ") + " | sound: " + [...new Set(sounds.map((l) => [field(l, "GROUP-ID"), field(l, "LANGUAGE"), field(l, "NAME"), field(l, "CHANNELS")].filter(Boolean).join(" ")))].join(", ")
       + " | chose " + field(best.line, "RESOLUTION") + " " + field(best.line, "CODECS"));
   } catch (_) {}
+  const heard = (l) => l ? answer(whole(field(l, "URI"), v.url)) : 200, [pictureSays, soundSays] = await Promise.all([answer(best.url), heard(sound)]);
+  try { console.log("PyjamaTube: picture answers " + pictureSays + ", sound " + soundSays); } catch (_) {}
+  if (dead(pictureSays) || dead(soundSays)) {
+    try { console.log("PyjamaTube: YouTube's addresses don't work, picture " + pictureSays + ", sound " + soundSays + (last ? ", second try" : "")); } catch (_) {}
+    if (!last) return null;
+    if (dead(pictureSays)) {
+      const others = fits.filter((x) => x !== best && x.size <= prefs.size + 8), say = await Promise.all(others.map((x) => answer(x.url))), works = others.find((x, i) => say[i] === 200);
+      try { console.log("PyjamaTube: the others answer " + others.map((x, i) => x.size + (x.h264 ? " h264 " : " vp9 ") + say[i]).join(", ")); } catch (_) {}
+      if (!works) throw new Error("YouTube lists this video, but its addresses don't work. It may be worth trying later");
+      best = works;
+    }
+    const same = sounds.filter((l) => field(l, "GROUP-ID") === field(best.line, "AUDIO"));
+    if (!same.includes(sound) || dead(soundSays)) {
+      const tries = same.filter((l) => l !== sound || !dead(soundSays)), say = await Promise.all(tries.map(heard)), i = say.indexOf(200);
+      if (same.length && i < 0) throw new Error("YouTube lists this video, but its sound doesn't work. It may be worth trying later");
+      sound = tries[i];
+    }
+  }
   const quoted = (x) => clean(x).replace(/["\r\n]/g, " "), about = best.line.replace(/,(?:SUBTITLES|CLOSED-CAPTIONS)=(?:"[^"]*"|[^,]*)/g, "");
   return ["#EXTM3U", "#EXT-X-INDEPENDENT-SEGMENTS"].concat(sound ? '#EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID="' + field(best.line, "AUDIO") + '",NAME="' + (quoted(field(sound, "NAME")) || "Sound") + '",' + (field(sound, "LANGUAGE") ? 'LANGUAGE="' + quoted(field(sound, "LANGUAGE")) + '",' : "") + 'DEFAULT=YES,AUTOSELECT=YES,URI="' + whole(field(sound, "URI"), v.url) + '"' : [], about, best.url).join("\n") + "\n";
 }
@@ -388,7 +410,8 @@ async function play(v, fromStart) {
     say("Opening " + (v.title || "the video") + "…");
     const found = await find(v.id);
     const skips = sponsors(v.id, found.dur).catch((x) => { try { console.log("PyjamaTube: no sponsor times: " + why(x)); } catch (_) {} return []; });
-    const [list, subs] = await Promise.all([playlist(found), Promise.race([subtitles(found).catch(() => []), new Promise((r) => setTimeout(() => r([]), 4000))])]);
+    const ready = async () => await playlist(found) || playlist(await find(v.id), true);
+    const [list, subs] = await Promise.all([ready(), Promise.race([subtitles(found).catch(() => []), new Promise((r) => setTimeout(() => r([]), 4000))])]);
     const h = history[v.id], from = !fromStart && halfway(h) ? Math.max(0, Math.floor(h.pos - 5)) : 0;
     const what = { playlist: list, title: found.title || v.title, subtitle: found.channel || v.channel, headers: { "User-Agent": AGENT } };
     if (subs.length) what.subtitles = subs;
