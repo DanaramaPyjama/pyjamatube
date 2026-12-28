@@ -780,4 +780,525 @@
       </control>
     </definition>
   </include>
+
+  <!-- A QR code of the video's address, over the video. -->
+  <include name="QrPage">
+    <definition>
+      <control type="button" id="61">
+        <left>1190</left>
+        <top>150</top>
+        <width>660</width>
+        <height>660</height>
+        <color>none</color>
+        <focuscolor>none</focuscolor>
+        <onup>noop</onup>
+        <ondown>noop</ondown>
+        <onleft>noop</onleft>
+        <onright>noop</onright>
+        <onclick>Back</onclick>
+      </control>
+      <!-- Keep the white edge: phones need it to find the code. -->
+      <control type="image">
+        <left>1190</left>
+        <top>150</top>
+        <width>660</width>
+        <height>660</height>
+        <radius>10</radius>
+        <color>qrpaper</color>
+      </control>
+      <control type="group">
+        <left>1270</left>
+        <top>230</top>
+        <width>500</width>
+        <height>500</height>
+        <include content="QrSquares"/>
+      </control>
+      <control type="label">
+        <left>1190</left>
+        <top>836</top>
+        <width>660</width>
+        <height>44</height>
+        <align>center</align>
+        <aligny>center</aligny>
+        <font>heading</font>
+        <label>Scan to open on your phone</label>
+      </control>
+      <control type="label">
+        <left>1190</left>
+        <top>886</top>
+        <width>660</width>
+        <height>36</height>
+        <align>center</align>
+        <aligny>center</aligny>
+        <font>small</font>
+        <textcolor>grey</textcolor>
+        <label>$INFO[Addon.Info(qrlink)]</label>
+      </control>
+    </definition>
+  </include>
+  <!-- The squares of the code, made by a script. There's nothing here to restyle: the colours are qrink and qrpaper. Keep them dark on light. -->
+  <include name="QrSquares">
+    <definition>
+      <control type="image"><left>0</left><top>0</top><width>140</width><height>140</height><color>qrink</color></control>
+      <control type="image"><left>20</left><top>20</top><width>100</width><height>100</height><color>qrpaper</color></control>
+      <control type="image"><left>40</left><top>40</top><width>60</width><height>60</height><color>qrink</color></control>
+      <control type="image"><left>360</left><top>0</top><width>140</width><height>140</height><color>qrink</color></control>
+      <control type="image"><left>380</left><top>20</top><width>100</width><height>100</height><color>qrpaper</color></control>
+      <control type="image"><left>400</left><top>40</top><width>60</width><height>60</height><color>qrink</color></control>
+      <control type="image"><left>0</left><top>360</top><width>140</width><height>140</height><color>qrink</color></control>
+      <control type="image"><left>20</left><top>380</top><width>100</width><height>100</height><color>qrpaper</color></control>
+      <control type="image"><left>40</left><top>400</top><width>60</width><height>60</height><color>qrink</color></control>
+      <control type="image"><left>320</left><top>320</top><width>100</width><height>100</height><color>qrink</color></control>
+      <control type="image"><left>340</left><top>340</top><width>60</width><height>60</height><color>qrpaper</color></control>
+      <control type="image"><left>360</left><top>360</top><width>20</width><height>20</height><color>qrink</color></control>
+      <control type="image"><left>160</left><top>120</top><width>20</width><height>20</height><color>qrink</color></control>
+      <control type="image"><left>200</left><top>120</top><width>20</width><height>20</height><color>qrink</color></control>
+      <control type="image"><left>240</left><top>120</top><width>20</width><height>20</height><color>qrink</color></control>
+      <control type="image"><left>280</left><top>120</top><width>20</width><height>20</height><color>qrink</color></control>
+      <control type="image"><left>320</left><top>120</top><width>20</width><height>20</height><color>qrink</color></control>
+      <control type="image"><left>120</left><top>160</top><width>20</width><height>20</height><color>qrink</color></control>
+      <control type="image"><left>120</left><top>200</top><width>20</width><height>20</height><color>qrink</color></control>
+      <control type="image"><left>120</left><top>240</top><width>20</width><height>20</height><color>qrink</color></control>
+      <control type="image"><left>120</left><top>280</top><width>20</width><height>20</height><color>qrink</color></control>
+      <control type="image"><left>120</left><top>320</top><width>20</width><height>20</height><color>qrink</color></control>
+      <control type="image"><left>160</left><top>340</top><width>20</width><height>20</height><color>qrink</color></control>
+      <control type="group"><top>0</top><width>500</width><height>20</height>
+        <control type="image"><left>160</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr0),i)</visible></control>
+        <control type="image"><left>180</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr0),j)</visible></control>
+        <control type="image"><left>200</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr0),k)</visible></control>
+        <control type="image"><left>220</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr0),l)</visible></control>
+        <control type="image"><left>240</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr0),m)</visible></control>
+        <control type="image"><left>260</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr0),n)</visible></control>
+        <control type="image"><left>280</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr0),o)</visible></control>
+        <control type="image"><left>300</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr0),p)</visible></control>
+        <control type="image"><left>320</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr0),q)</visible></control>
+      </control>
+      <control type="group"><top>20</top><width>500</width><height>20</height>
+        <control type="image"><left>160</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr1),i)</visible></control>
+        <control type="image"><left>180</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr1),j)</visible></control>
+        <control type="image"><left>200</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr1),k)</visible></control>
+        <control type="image"><left>220</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr1),l)</visible></control>
+        <control type="image"><left>240</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr1),m)</visible></control>
+        <control type="image"><left>260</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr1),n)</visible></control>
+        <control type="image"><left>280</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr1),o)</visible></control>
+        <control type="image"><left>300</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr1),p)</visible></control>
+        <control type="image"><left>320</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr1),q)</visible></control>
+      </control>
+      <control type="group"><top>40</top><width>500</width><height>20</height>
+        <control type="image"><left>160</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr2),i)</visible></control>
+        <control type="image"><left>180</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr2),j)</visible></control>
+        <control type="image"><left>200</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr2),k)</visible></control>
+        <control type="image"><left>220</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr2),l)</visible></control>
+        <control type="image"><left>240</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr2),m)</visible></control>
+        <control type="image"><left>260</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr2),n)</visible></control>
+        <control type="image"><left>280</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr2),o)</visible></control>
+        <control type="image"><left>300</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr2),p)</visible></control>
+        <control type="image"><left>320</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr2),q)</visible></control>
+      </control>
+      <control type="group"><top>60</top><width>500</width><height>20</height>
+        <control type="image"><left>160</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr3),i)</visible></control>
+        <control type="image"><left>180</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr3),j)</visible></control>
+        <control type="image"><left>200</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr3),k)</visible></control>
+        <control type="image"><left>220</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr3),l)</visible></control>
+        <control type="image"><left>240</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr3),m)</visible></control>
+        <control type="image"><left>260</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr3),n)</visible></control>
+        <control type="image"><left>280</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr3),o)</visible></control>
+        <control type="image"><left>300</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr3),p)</visible></control>
+        <control type="image"><left>320</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr3),q)</visible></control>
+      </control>
+      <control type="group"><top>80</top><width>500</width><height>20</height>
+        <control type="image"><left>160</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr4),i)</visible></control>
+        <control type="image"><left>180</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr4),j)</visible></control>
+        <control type="image"><left>200</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr4),k)</visible></control>
+        <control type="image"><left>220</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr4),l)</visible></control>
+        <control type="image"><left>240</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr4),m)</visible></control>
+        <control type="image"><left>260</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr4),n)</visible></control>
+        <control type="image"><left>280</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr4),o)</visible></control>
+        <control type="image"><left>300</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr4),p)</visible></control>
+        <control type="image"><left>320</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr4),q)</visible></control>
+      </control>
+      <control type="group"><top>100</top><width>500</width><height>20</height>
+        <control type="image"><left>160</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr5),i)</visible></control>
+        <control type="image"><left>180</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr5),j)</visible></control>
+        <control type="image"><left>200</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr5),k)</visible></control>
+        <control type="image"><left>220</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr5),l)</visible></control>
+        <control type="image"><left>240</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr5),m)</visible></control>
+        <control type="image"><left>260</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr5),n)</visible></control>
+        <control type="image"><left>280</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr5),o)</visible></control>
+        <control type="image"><left>300</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr5),p)</visible></control>
+        <control type="image"><left>320</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr5),q)</visible></control>
+      </control>
+      <control type="group"><top>140</top><width>500</width><height>20</height>
+        <control type="image"><left>160</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr7),i)</visible></control>
+        <control type="image"><left>180</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr7),j)</visible></control>
+        <control type="image"><left>200</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr7),k)</visible></control>
+        <control type="image"><left>220</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr7),l)</visible></control>
+        <control type="image"><left>240</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr7),m)</visible></control>
+        <control type="image"><left>260</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr7),n)</visible></control>
+        <control type="image"><left>280</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr7),o)</visible></control>
+        <control type="image"><left>300</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr7),p)</visible></control>
+        <control type="image"><left>320</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr7),q)</visible></control>
+      </control>
+      <control type="group"><top>160</top><width>500</width><height>20</height>
+        <control type="image"><left>0</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr8),a)</visible></control>
+        <control type="image"><left>20</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr8),b)</visible></control>
+        <control type="image"><left>40</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr8),c)</visible></control>
+        <control type="image"><left>60</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr8),d)</visible></control>
+        <control type="image"><left>80</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr8),e)</visible></control>
+        <control type="image"><left>100</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr8),f)</visible></control>
+        <control type="image"><left>140</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr8),h)</visible></control>
+        <control type="image"><left>160</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr8),i)</visible></control>
+        <control type="image"><left>180</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr8),j)</visible></control>
+        <control type="image"><left>200</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr8),k)</visible></control>
+        <control type="image"><left>220</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr8),l)</visible></control>
+        <control type="image"><left>240</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr8),m)</visible></control>
+        <control type="image"><left>260</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr8),n)</visible></control>
+        <control type="image"><left>280</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr8),o)</visible></control>
+        <control type="image"><left>300</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr8),p)</visible></control>
+        <control type="image"><left>320</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr8),q)</visible></control>
+        <control type="image"><left>340</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr8),r)</visible></control>
+        <control type="image"><left>360</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr8),s)</visible></control>
+        <control type="image"><left>380</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr8),t)</visible></control>
+        <control type="image"><left>400</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr8),u)</visible></control>
+        <control type="image"><left>420</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr8),v)</visible></control>
+        <control type="image"><left>440</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr8),w)</visible></control>
+        <control type="image"><left>460</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr8),x)</visible></control>
+        <control type="image"><left>480</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr8),y)</visible></control>
+      </control>
+      <control type="group"><top>180</top><width>500</width><height>20</height>
+        <control type="image"><left>0</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr9),a)</visible></control>
+        <control type="image"><left>20</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr9),b)</visible></control>
+        <control type="image"><left>40</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr9),c)</visible></control>
+        <control type="image"><left>60</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr9),d)</visible></control>
+        <control type="image"><left>80</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr9),e)</visible></control>
+        <control type="image"><left>100</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr9),f)</visible></control>
+        <control type="image"><left>140</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr9),h)</visible></control>
+        <control type="image"><left>160</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr9),i)</visible></control>
+        <control type="image"><left>180</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr9),j)</visible></control>
+        <control type="image"><left>200</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr9),k)</visible></control>
+        <control type="image"><left>220</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr9),l)</visible></control>
+        <control type="image"><left>240</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr9),m)</visible></control>
+        <control type="image"><left>260</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr9),n)</visible></control>
+        <control type="image"><left>280</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr9),o)</visible></control>
+        <control type="image"><left>300</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr9),p)</visible></control>
+        <control type="image"><left>320</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr9),q)</visible></control>
+        <control type="image"><left>340</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr9),r)</visible></control>
+        <control type="image"><left>360</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr9),s)</visible></control>
+        <control type="image"><left>380</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr9),t)</visible></control>
+        <control type="image"><left>400</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr9),u)</visible></control>
+        <control type="image"><left>420</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr9),v)</visible></control>
+        <control type="image"><left>440</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr9),w)</visible></control>
+        <control type="image"><left>460</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr9),x)</visible></control>
+        <control type="image"><left>480</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr9),y)</visible></control>
+      </control>
+      <control type="group"><top>200</top><width>500</width><height>20</height>
+        <control type="image"><left>0</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr10),a)</visible></control>
+        <control type="image"><left>20</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr10),b)</visible></control>
+        <control type="image"><left>40</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr10),c)</visible></control>
+        <control type="image"><left>60</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr10),d)</visible></control>
+        <control type="image"><left>80</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr10),e)</visible></control>
+        <control type="image"><left>100</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr10),f)</visible></control>
+        <control type="image"><left>140</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr10),h)</visible></control>
+        <control type="image"><left>160</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr10),i)</visible></control>
+        <control type="image"><left>180</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr10),j)</visible></control>
+        <control type="image"><left>200</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr10),k)</visible></control>
+        <control type="image"><left>220</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr10),l)</visible></control>
+        <control type="image"><left>240</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr10),m)</visible></control>
+        <control type="image"><left>260</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr10),n)</visible></control>
+        <control type="image"><left>280</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr10),o)</visible></control>
+        <control type="image"><left>300</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr10),p)</visible></control>
+        <control type="image"><left>320</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr10),q)</visible></control>
+        <control type="image"><left>340</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr10),r)</visible></control>
+        <control type="image"><left>360</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr10),s)</visible></control>
+        <control type="image"><left>380</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr10),t)</visible></control>
+        <control type="image"><left>400</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr10),u)</visible></control>
+        <control type="image"><left>420</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr10),v)</visible></control>
+        <control type="image"><left>440</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr10),w)</visible></control>
+        <control type="image"><left>460</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr10),x)</visible></control>
+        <control type="image"><left>480</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr10),y)</visible></control>
+      </control>
+      <control type="group"><top>220</top><width>500</width><height>20</height>
+        <control type="image"><left>0</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr11),a)</visible></control>
+        <control type="image"><left>20</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr11),b)</visible></control>
+        <control type="image"><left>40</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr11),c)</visible></control>
+        <control type="image"><left>60</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr11),d)</visible></control>
+        <control type="image"><left>80</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr11),e)</visible></control>
+        <control type="image"><left>100</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr11),f)</visible></control>
+        <control type="image"><left>140</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr11),h)</visible></control>
+        <control type="image"><left>160</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr11),i)</visible></control>
+        <control type="image"><left>180</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr11),j)</visible></control>
+        <control type="image"><left>200</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr11),k)</visible></control>
+        <control type="image"><left>220</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr11),l)</visible></control>
+        <control type="image"><left>240</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr11),m)</visible></control>
+        <control type="image"><left>260</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr11),n)</visible></control>
+        <control type="image"><left>280</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr11),o)</visible></control>
+        <control type="image"><left>300</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr11),p)</visible></control>
+        <control type="image"><left>320</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr11),q)</visible></control>
+        <control type="image"><left>340</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr11),r)</visible></control>
+        <control type="image"><left>360</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr11),s)</visible></control>
+        <control type="image"><left>380</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr11),t)</visible></control>
+        <control type="image"><left>400</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr11),u)</visible></control>
+        <control type="image"><left>420</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr11),v)</visible></control>
+        <control type="image"><left>440</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr11),w)</visible></control>
+        <control type="image"><left>460</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr11),x)</visible></control>
+        <control type="image"><left>480</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr11),y)</visible></control>
+      </control>
+      <control type="group"><top>240</top><width>500</width><height>20</height>
+        <control type="image"><left>0</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr12),a)</visible></control>
+        <control type="image"><left>20</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr12),b)</visible></control>
+        <control type="image"><left>40</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr12),c)</visible></control>
+        <control type="image"><left>60</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr12),d)</visible></control>
+        <control type="image"><left>80</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr12),e)</visible></control>
+        <control type="image"><left>100</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr12),f)</visible></control>
+        <control type="image"><left>140</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr12),h)</visible></control>
+        <control type="image"><left>160</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr12),i)</visible></control>
+        <control type="image"><left>180</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr12),j)</visible></control>
+        <control type="image"><left>200</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr12),k)</visible></control>
+        <control type="image"><left>220</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr12),l)</visible></control>
+        <control type="image"><left>240</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr12),m)</visible></control>
+        <control type="image"><left>260</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr12),n)</visible></control>
+        <control type="image"><left>280</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr12),o)</visible></control>
+        <control type="image"><left>300</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr12),p)</visible></control>
+        <control type="image"><left>320</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr12),q)</visible></control>
+        <control type="image"><left>340</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr12),r)</visible></control>
+        <control type="image"><left>360</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr12),s)</visible></control>
+        <control type="image"><left>380</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr12),t)</visible></control>
+        <control type="image"><left>400</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr12),u)</visible></control>
+        <control type="image"><left>420</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr12),v)</visible></control>
+        <control type="image"><left>440</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr12),w)</visible></control>
+        <control type="image"><left>460</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr12),x)</visible></control>
+        <control type="image"><left>480</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr12),y)</visible></control>
+      </control>
+      <control type="group"><top>260</top><width>500</width><height>20</height>
+        <control type="image"><left>0</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr13),a)</visible></control>
+        <control type="image"><left>20</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr13),b)</visible></control>
+        <control type="image"><left>40</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr13),c)</visible></control>
+        <control type="image"><left>60</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr13),d)</visible></control>
+        <control type="image"><left>80</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr13),e)</visible></control>
+        <control type="image"><left>100</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr13),f)</visible></control>
+        <control type="image"><left>140</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr13),h)</visible></control>
+        <control type="image"><left>160</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr13),i)</visible></control>
+        <control type="image"><left>180</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr13),j)</visible></control>
+        <control type="image"><left>200</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr13),k)</visible></control>
+        <control type="image"><left>220</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr13),l)</visible></control>
+        <control type="image"><left>240</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr13),m)</visible></control>
+        <control type="image"><left>260</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr13),n)</visible></control>
+        <control type="image"><left>280</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr13),o)</visible></control>
+        <control type="image"><left>300</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr13),p)</visible></control>
+        <control type="image"><left>320</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr13),q)</visible></control>
+        <control type="image"><left>340</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr13),r)</visible></control>
+        <control type="image"><left>360</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr13),s)</visible></control>
+        <control type="image"><left>380</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr13),t)</visible></control>
+        <control type="image"><left>400</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr13),u)</visible></control>
+        <control type="image"><left>420</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr13),v)</visible></control>
+        <control type="image"><left>440</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr13),w)</visible></control>
+        <control type="image"><left>460</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr13),x)</visible></control>
+        <control type="image"><left>480</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr13),y)</visible></control>
+      </control>
+      <control type="group"><top>280</top><width>500</width><height>20</height>
+        <control type="image"><left>0</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr14),a)</visible></control>
+        <control type="image"><left>20</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr14),b)</visible></control>
+        <control type="image"><left>40</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr14),c)</visible></control>
+        <control type="image"><left>60</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr14),d)</visible></control>
+        <control type="image"><left>80</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr14),e)</visible></control>
+        <control type="image"><left>100</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr14),f)</visible></control>
+        <control type="image"><left>140</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr14),h)</visible></control>
+        <control type="image"><left>160</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr14),i)</visible></control>
+        <control type="image"><left>180</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr14),j)</visible></control>
+        <control type="image"><left>200</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr14),k)</visible></control>
+        <control type="image"><left>220</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr14),l)</visible></control>
+        <control type="image"><left>240</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr14),m)</visible></control>
+        <control type="image"><left>260</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr14),n)</visible></control>
+        <control type="image"><left>280</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr14),o)</visible></control>
+        <control type="image"><left>300</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr14),p)</visible></control>
+        <control type="image"><left>320</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr14),q)</visible></control>
+        <control type="image"><left>340</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr14),r)</visible></control>
+        <control type="image"><left>360</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr14),s)</visible></control>
+        <control type="image"><left>380</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr14),t)</visible></control>
+        <control type="image"><left>400</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr14),u)</visible></control>
+        <control type="image"><left>420</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr14),v)</visible></control>
+        <control type="image"><left>440</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr14),w)</visible></control>
+        <control type="image"><left>460</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr14),x)</visible></control>
+        <control type="image"><left>480</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr14),y)</visible></control>
+      </control>
+      <control type="group"><top>300</top><width>500</width><height>20</height>
+        <control type="image"><left>0</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr15),a)</visible></control>
+        <control type="image"><left>20</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr15),b)</visible></control>
+        <control type="image"><left>40</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr15),c)</visible></control>
+        <control type="image"><left>60</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr15),d)</visible></control>
+        <control type="image"><left>80</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr15),e)</visible></control>
+        <control type="image"><left>100</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr15),f)</visible></control>
+        <control type="image"><left>140</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr15),h)</visible></control>
+        <control type="image"><left>160</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr15),i)</visible></control>
+        <control type="image"><left>180</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr15),j)</visible></control>
+        <control type="image"><left>200</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr15),k)</visible></control>
+        <control type="image"><left>220</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr15),l)</visible></control>
+        <control type="image"><left>240</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr15),m)</visible></control>
+        <control type="image"><left>260</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr15),n)</visible></control>
+        <control type="image"><left>280</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr15),o)</visible></control>
+        <control type="image"><left>300</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr15),p)</visible></control>
+        <control type="image"><left>320</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr15),q)</visible></control>
+        <control type="image"><left>340</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr15),r)</visible></control>
+        <control type="image"><left>360</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr15),s)</visible></control>
+        <control type="image"><left>380</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr15),t)</visible></control>
+        <control type="image"><left>400</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr15),u)</visible></control>
+        <control type="image"><left>420</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr15),v)</visible></control>
+        <control type="image"><left>440</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr15),w)</visible></control>
+        <control type="image"><left>460</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr15),x)</visible></control>
+        <control type="image"><left>480</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr15),y)</visible></control>
+      </control>
+      <control type="group"><top>320</top><width>500</width><height>20</height>
+        <control type="image"><left>0</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr16),a)</visible></control>
+        <control type="image"><left>20</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr16),b)</visible></control>
+        <control type="image"><left>40</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr16),c)</visible></control>
+        <control type="image"><left>60</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr16),d)</visible></control>
+        <control type="image"><left>80</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr16),e)</visible></control>
+        <control type="image"><left>100</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr16),f)</visible></control>
+        <control type="image"><left>140</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr16),h)</visible></control>
+        <control type="image"><left>160</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr16),i)</visible></control>
+        <control type="image"><left>180</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr16),j)</visible></control>
+        <control type="image"><left>200</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr16),k)</visible></control>
+        <control type="image"><left>220</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr16),l)</visible></control>
+        <control type="image"><left>240</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr16),m)</visible></control>
+        <control type="image"><left>260</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr16),n)</visible></control>
+        <control type="image"><left>280</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr16),o)</visible></control>
+        <control type="image"><left>300</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr16),p)</visible></control>
+        <control type="image"><left>420</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr16),v)</visible></control>
+        <control type="image"><left>440</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr16),w)</visible></control>
+        <control type="image"><left>460</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr16),x)</visible></control>
+        <control type="image"><left>480</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr16),y)</visible></control>
+      </control>
+      <control type="group"><top>340</top><width>500</width><height>20</height>
+        <control type="image"><left>180</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr17),j)</visible></control>
+        <control type="image"><left>200</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr17),k)</visible></control>
+        <control type="image"><left>220</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr17),l)</visible></control>
+        <control type="image"><left>240</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr17),m)</visible></control>
+        <control type="image"><left>260</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr17),n)</visible></control>
+        <control type="image"><left>280</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr17),o)</visible></control>
+        <control type="image"><left>300</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr17),p)</visible></control>
+        <control type="image"><left>420</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr17),v)</visible></control>
+        <control type="image"><left>440</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr17),w)</visible></control>
+        <control type="image"><left>460</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr17),x)</visible></control>
+        <control type="image"><left>480</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr17),y)</visible></control>
+      </control>
+      <control type="group"><top>360</top><width>500</width><height>20</height>
+        <control type="image"><left>160</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr18),i)</visible></control>
+        <control type="image"><left>180</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr18),j)</visible></control>
+        <control type="image"><left>200</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr18),k)</visible></control>
+        <control type="image"><left>220</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr18),l)</visible></control>
+        <control type="image"><left>240</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr18),m)</visible></control>
+        <control type="image"><left>260</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr18),n)</visible></control>
+        <control type="image"><left>280</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr18),o)</visible></control>
+        <control type="image"><left>300</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr18),p)</visible></control>
+        <control type="image"><left>420</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr18),v)</visible></control>
+        <control type="image"><left>440</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr18),w)</visible></control>
+        <control type="image"><left>460</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr18),x)</visible></control>
+        <control type="image"><left>480</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr18),y)</visible></control>
+      </control>
+      <control type="group"><top>380</top><width>500</width><height>20</height>
+        <control type="image"><left>160</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr19),i)</visible></control>
+        <control type="image"><left>180</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr19),j)</visible></control>
+        <control type="image"><left>200</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr19),k)</visible></control>
+        <control type="image"><left>220</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr19),l)</visible></control>
+        <control type="image"><left>240</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr19),m)</visible></control>
+        <control type="image"><left>260</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr19),n)</visible></control>
+        <control type="image"><left>280</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr19),o)</visible></control>
+        <control type="image"><left>300</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr19),p)</visible></control>
+        <control type="image"><left>420</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr19),v)</visible></control>
+        <control type="image"><left>440</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr19),w)</visible></control>
+        <control type="image"><left>460</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr19),x)</visible></control>
+        <control type="image"><left>480</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr19),y)</visible></control>
+      </control>
+      <control type="group"><top>400</top><width>500</width><height>20</height>
+        <control type="image"><left>160</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr20),i)</visible></control>
+        <control type="image"><left>180</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr20),j)</visible></control>
+        <control type="image"><left>200</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr20),k)</visible></control>
+        <control type="image"><left>220</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr20),l)</visible></control>
+        <control type="image"><left>240</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr20),m)</visible></control>
+        <control type="image"><left>260</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr20),n)</visible></control>
+        <control type="image"><left>280</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr20),o)</visible></control>
+        <control type="image"><left>300</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr20),p)</visible></control>
+        <control type="image"><left>420</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr20),v)</visible></control>
+        <control type="image"><left>440</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr20),w)</visible></control>
+        <control type="image"><left>460</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr20),x)</visible></control>
+        <control type="image"><left>480</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr20),y)</visible></control>
+      </control>
+      <control type="group"><top>420</top><width>500</width><height>20</height>
+        <control type="image"><left>160</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr21),i)</visible></control>
+        <control type="image"><left>180</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr21),j)</visible></control>
+        <control type="image"><left>200</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr21),k)</visible></control>
+        <control type="image"><left>220</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr21),l)</visible></control>
+        <control type="image"><left>240</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr21),m)</visible></control>
+        <control type="image"><left>260</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr21),n)</visible></control>
+        <control type="image"><left>280</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr21),o)</visible></control>
+        <control type="image"><left>300</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr21),p)</visible></control>
+        <control type="image"><left>320</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr21),q)</visible></control>
+        <control type="image"><left>340</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr21),r)</visible></control>
+        <control type="image"><left>360</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr21),s)</visible></control>
+        <control type="image"><left>380</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr21),t)</visible></control>
+        <control type="image"><left>400</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr21),u)</visible></control>
+        <control type="image"><left>420</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr21),v)</visible></control>
+        <control type="image"><left>440</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr21),w)</visible></control>
+        <control type="image"><left>460</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr21),x)</visible></control>
+        <control type="image"><left>480</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr21),y)</visible></control>
+      </control>
+      <control type="group"><top>440</top><width>500</width><height>20</height>
+        <control type="image"><left>160</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr22),i)</visible></control>
+        <control type="image"><left>180</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr22),j)</visible></control>
+        <control type="image"><left>200</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr22),k)</visible></control>
+        <control type="image"><left>220</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr22),l)</visible></control>
+        <control type="image"><left>240</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr22),m)</visible></control>
+        <control type="image"><left>260</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr22),n)</visible></control>
+        <control type="image"><left>280</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr22),o)</visible></control>
+        <control type="image"><left>300</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr22),p)</visible></control>
+        <control type="image"><left>320</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr22),q)</visible></control>
+        <control type="image"><left>340</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr22),r)</visible></control>
+        <control type="image"><left>360</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr22),s)</visible></control>
+        <control type="image"><left>380</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr22),t)</visible></control>
+        <control type="image"><left>400</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr22),u)</visible></control>
+        <control type="image"><left>420</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr22),v)</visible></control>
+        <control type="image"><left>440</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr22),w)</visible></control>
+        <control type="image"><left>460</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr22),x)</visible></control>
+        <control type="image"><left>480</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr22),y)</visible></control>
+      </control>
+      <control type="group"><top>460</top><width>500</width><height>20</height>
+        <control type="image"><left>160</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr23),i)</visible></control>
+        <control type="image"><left>180</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr23),j)</visible></control>
+        <control type="image"><left>200</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr23),k)</visible></control>
+        <control type="image"><left>220</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr23),l)</visible></control>
+        <control type="image"><left>240</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr23),m)</visible></control>
+        <control type="image"><left>260</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr23),n)</visible></control>
+        <control type="image"><left>280</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr23),o)</visible></control>
+        <control type="image"><left>300</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr23),p)</visible></control>
+        <control type="image"><left>320</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr23),q)</visible></control>
+        <control type="image"><left>340</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr23),r)</visible></control>
+        <control type="image"><left>360</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr23),s)</visible></control>
+        <control type="image"><left>380</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr23),t)</visible></control>
+        <control type="image"><left>400</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr23),u)</visible></control>
+        <control type="image"><left>420</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr23),v)</visible></control>
+        <control type="image"><left>440</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr23),w)</visible></control>
+        <control type="image"><left>460</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr23),x)</visible></control>
+        <control type="image"><left>480</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr23),y)</visible></control>
+      </control>
+      <control type="group"><top>480</top><width>500</width><height>20</height>
+        <control type="image"><left>160</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr24),i)</visible></control>
+        <control type="image"><left>180</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr24),j)</visible></control>
+        <control type="image"><left>200</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr24),k)</visible></control>
+        <control type="image"><left>220</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr24),l)</visible></control>
+        <control type="image"><left>240</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr24),m)</visible></control>
+        <control type="image"><left>260</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr24),n)</visible></control>
+        <control type="image"><left>280</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr24),o)</visible></control>
+        <control type="image"><left>300</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr24),p)</visible></control>
+        <control type="image"><left>320</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr24),q)</visible></control>
+        <control type="image"><left>340</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr24),r)</visible></control>
+        <control type="image"><left>360</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr24),s)</visible></control>
+        <control type="image"><left>380</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr24),t)</visible></control>
+        <control type="image"><left>400</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr24),u)</visible></control>
+        <control type="image"><left>420</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr24),v)</visible></control>
+        <control type="image"><left>440</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr24),w)</visible></control>
+        <control type="image"><left>460</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr24),x)</visible></control>
+        <control type="image"><left>480</left><width>20</width><height>20</height><color>qrink</color><visible>String.Contains(Addon.Info(qr24),y)</visible></control>
+      </control>
+    </definition>
+  </include>
 </includes>

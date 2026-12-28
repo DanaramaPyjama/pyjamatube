@@ -8,13 +8,13 @@ The whole look is in three files:
 | `colors.xml` | The colours |
 | `fonts.xml` | The text sizes |
 
-It's written like a Realfin skin. To make a style, change those files and copy them over the ones in the `pyjamatube` folder. Leave `main.xml`, `results.xml`, `channel.xml` and `more.xml` alone: they only open the pages. An update to PyjamaTube replaces these files, so keep a copy of yours.
+It's written like a Realfin skin. To make a style, change those files and copy them over the ones in the `pyjamatube` folder. Leave `main.xml`, `results.xml`, `channel.xml`, `more.xml` and `qr.xml` alone: they only open the pages. An update to PyjamaTube replaces these files, so keep a copy of yours.
 
 **Tiles.** `VideoCard` is one video, 570 x 321, and three fit across. To change the size, change it in `VideoCard`, then set `width` in each page's `<itemlayout>` to the tile plus the gap.
 
 ## Pieces that have to stay
 
-`Backdrop`, `MainPage`, `ResultsPage`, `ChannelPage`, `MoreShade` and `MorePage` must keep their names. `MainPage` needs a list with id `41`, `MorePage` a list with id `51`, and `ResultsPage` and `ChannelPage` a button with id `11`, because that's where each page starts.
+`Backdrop`, `MainPage`, `ResultsPage`, `ChannelPage`, `MoreShade`, `MorePage` and `QrPage` must keep their names. `MainPage` needs a list with id `41`, `MorePage` a list with id `51`, `QrPage` a button with id `61`, and `ResultsPage` and `ChannelPage` a button with id `11`, because that's where each page starts.
 
 ## What each page can show
 
@@ -24,6 +24,7 @@ It's written like a Realfin skin. To make a style, change those files and copy t
 | `ResultsPage` | `Addon(foundchannels)`, `Addon(foundvideos)` | `query`, `resultsnote`, `haschannels`, `hasvideos` |
 | `ChannelPage` | `Addon(channelvideos)` | `channel`, `followtext`, `following`, `channelnote`, `haschannelvideos` |
 | `MorePage`, over a video | `Addon(more)` | `morename`, `morenote`, `hasmore` |
+| `QrPage`, over a video | None | `qrlink` |
 
 Text is `$INFO[Addon.Info(status)]`. The ones starting with `has`, and `any` and `following`, are empty for no.
 
@@ -35,7 +36,7 @@ Buttons can run `RunScript(search)`, `RunScript(channels)`, `RunScript(settings)
 
 ## In a skin
 
-A skin can replace any of the four pages with its own. Name the window after the page, and put `pyjamatube.` in front of every list, text and script:
+A skin can replace any of the five pages with its own. Name the window after the page, and put `pyjamatube.` in front of every list, text and script:
 
 | Page | Window |
 | --- | --- |
@@ -43,6 +44,7 @@ A skin can replace any of the four pages with its own. Name the window after the
 | Search results | `<window name="addon.pyjamatube.results">` |
 | One channel | `<window name="addon.pyjamatube.channel">` |
 | More from this channel | `<window name="addon.pyjamatube.more">` |
+| QR code of the video | `<window name="addon.pyjamatube.qr">` |
 
 So `Addon(latest)` becomes `Addon(pyjamatube.latest)`, `Addon.Info(status)` becomes `Addon.Info(pyjamatube.status)`, and `RunScript(search)` becomes `RunScript(pyjamatube.search)`. An update to PyjamaTube doesn't touch a skin's own pages.
 
@@ -55,5 +57,6 @@ The same lists and scripts work on the skin's other pages too:
 | Show the latest videos | `<content>Addon(pyjamatube.latest)</content>` |
 | Check for new videos | `RunScript(pyjamatube.refresh)` |
 | Open PyjamaTube | `ActivateWindow(addon.pyjamatube)` |
+| Show the video's QR code | `RunScript(pyjamatube.qr)`, when `Addon.Info(pyjamatube.qrready)` isn't empty |
 | Know that it's on | `!String.IsEmpty(Addon.Info(pyjamatube.ready))` |
 | Know that an add-on's video is playing | `!Player.IsLibraryItem` |

@@ -25,6 +25,7 @@ You can also type a YouTube link into Search to play it.
 - **A YouTube row on Home** with the 20 newest you haven't watched. You can turn it off.
 - **Resume and watched marks**, kept on this device. Hold OK on a video to change them.
 - **More from this channel**, in a strip over the video, newest first. Press the More Videos button in the player.
+- **Open it on your phone.** Press the QR Code button in the player and scan the code. It's made on your TV, so no website is told what you're watching.
 - **Sponsor skipping**, if you turn it on.
 - **Subtitles** in English and the video's own language, when YouTube provides them.
 

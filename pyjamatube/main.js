@@ -1,4 +1,4 @@
-// PyjamaTube 1.4: follow YouTube channels without an account, and play their videos in Realfin.
+// PyjamaTube 1.5: follow YouTube channels without an account, and play their videos in Realfin.
 // Asking YouTube for a video follows AIOStreams (github.com/Viren070/AIOStreams, packages/web/src/lib/hosts/youtube.ts),
 // which is under the GNU AGPL v3, so this add-on is too.
 const FRESH = 15 * 60000, PER_CHANNEL = 15, LATEST = 100;
@@ -401,7 +401,7 @@ function planSkip() {
 }
 
 let playing = null, starting = false;
-function nowPlaying(x) { playing = x; app.set("playing", x ? "yes" : ""); if (!x) planSkip(); }
+function nowPlaying(x) { playing = x; app.set("playing", x ? "yes" : ""); app.set("qrready", x ? "yes" : ""); if (!x) planSkip(); }
 async function play(v, fromStart) {
   if (starting) return;
   starting = true;
@@ -460,10 +460,70 @@ app.on("more", async () => {
   app.open("more");
 });
 
+// ---------- A QR code of the video's address, to open it on a phone. Made here, so no website is told.
+// Always the same size (version 2, level L: 25 x 25 squares), which holds 32 characters. "https://youtu.be/" and an ID is 28.
+function qrRows(text) {
+  const N = 25, bits = [], put = (v, n) => { for (let i = n - 1; i >= 0; i--) bits.push((v >> i) & 1); };
+  if (text.length > 32) throw new Error("the address is too long");
+  put(4, 4); put(text.length, 8); for (const c of text) put(c.charCodeAt(0), 8);
+  for (let i = 0; i < 4 && bits.length < 272; i++) bits.push(0);
+  while (bits.length % 8) bits.push(0);
+  const data = []; for (let i = 0; i < bits.length; i += 8) data.push(parseInt(bits.slice(i, i + 8).join(""), 2));
+  for (let p = 236; data.length < 34; p ^= 236 ^ 17) data.push(p);
+  // Ten more bytes, so a phone can repair what it misreads (Reed-Solomon)
+  const times = (a, b) => { let r = 0; for (; b; b >>= 1) { if (b & 1) r ^= a; a = (a << 1) ^ (a & 128 ? 285 : 0); } return r; };
+  let gen = [1]; for (let i = 0, root = 1; i < 10; i++, root = times(root, 2)) { const g = gen.concat(0); gen.forEach((c, k) => { g[k + 1] ^= times(c, root); }); gen = g; }
+  const rest = data.concat(Array(10).fill(0));
+  for (let i = 0; i < 34; i++) { const lead = rest[i]; gen.forEach((c, k) => { rest[i + k] ^= times(c, lead); }); }
+  const stream = []; for (const b of data.concat(rest.slice(34))) for (let i = 7; i >= 0; i--) stream.push((b >> i) & 1);
+  // The parts that never change
+  const base = Array.from({ length: N }, () => Array(N).fill(0)), fixed = Array.from({ length: N }, () => Array(N).fill(false));
+  const set = (x, y, v) => { if (x >= 0 && y >= 0 && x < N && y < N) { base[y][x] = v ? 1 : 0; fixed[y][x] = true; } };
+  for (let i = 0; i < N; i++) { set(i, 6, i % 2 === 0); set(6, i, i % 2 === 0); }
+  const ring = (cx, cy, size, on) => { for (let y = -size; y <= size; y++) for (let x = -size; x <= size; x++) set(cx + x, cy + y, on(Math.max(Math.abs(x), Math.abs(y)))); };
+  [[3, 3], [21, 3], [3, 21]].forEach((c) => ring(c[0], c[1], 4, (d) => d !== 2 && d !== 4)); ring(18, 18, 2, (d) => d !== 1);
+  const format = (m, mask) => {
+    let r = 8 | mask, f; for (f = r << 10, r = f; r >> 10;) r ^= 1335 << (Math.floor(Math.log2(r)) - 10);
+    f = (f | r) ^ 21522; const bit = (i) => (f >> i) & 1, to = (x, y, v) => { m[y][x] = v; fixed[y][x] = true; };
+    for (let i = 0; i < 6; i++) to(8, i, bit(i)); to(8, 7, bit(6)); to(8, 8, bit(7)); to(7, 8, bit(8)); for (let i = 9; i < 15; i++) to(14 - i, 8, bit(i));
+    for (let i = 0; i < 8; i++) to(N - 1 - i, 8, bit(i)); for (let i = 8; i < 15; i++) to(8, N - 15 + i, bit(i)); to(8, N - 8, 1);
+  };
+  format(base, 0);
+  const masks = [(x, y) => (x + y) % 2, (x, y) => y % 2, (x) => x % 3, (x, y) => (x + y) % 3, (x, y) => (Math.floor(x / 3) + Math.floor(y / 2)) % 2, (x, y) => (x * y) % 2 + (x * y) % 3, (x, y) => ((x * y) % 2 + (x * y) % 3) % 2, (x, y) => ((x + y) % 2 + (x * y) % 3) % 2];
+  // Eight patterns are allowed. The one with the fewest blobs, long lines and false corners is the easiest to scan.
+  const cost = (m) => {
+    let sum = 0, dark = 0;
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { dark += m[y][x]; if (x && y && m[y][x] === m[y - 1][x] && m[y][x] === m[y][x - 1] && m[y][x] === m[y - 1][x - 1]) sum += 3; }
+    for (const line of m.map((r) => r.join("")).concat(m.map((_, x) => m.map((r) => r[x]).join("")))) { (line.match(/0{5,}|1{5,}/g) || []).forEach((r) => { sum += r.length - 2; }); sum += 40 * (line.match(/(?=0000(?=1011101)|1011101(?=0000))/g) || []).length; }
+    return sum + 10 * Math.floor(Math.abs(dark / (N * N) - 0.5) * 20);
+  };
+  let best = null;
+  masks.forEach((off, mask) => {
+    const m = base.map((r) => r.slice()); let i = 0;
+    for (let right = N - 1; right > 0; right -= 2) {
+      if (right === 6) right = 5;
+      for (let k = 0; k < N; k++) for (let j = 0; j < 2; j++) {
+        const x = right - j, y = ((right + 1) & 2) === 0 ? N - 1 - k : k;
+        if (!fixed[y][x]) { m[y][x] = (stream[i++] || 0) ^ (off(x, y) === 0 ? 1 : 0); }
+      }
+    }
+    format(m, mask); const c = cost(m); if (!best || c < best.c) best = { c, m };
+  });
+  return best.m;
+}
+app.on("qr", () => {
+  if (!playing) { app.toast("That isn't playing from PyjamaTube."); return; }
+  try {
+    const link = "youtu.be/" + playing.id;
+    qrRows("https://" + link).forEach((row, y) => app.set("qr" + y, row.map((on, x) => (on ? "abcdefghijklmnopqrstuvwxy"[x] : "")).join("")));      // PyjamaTube.xml has a square for each letter
+    app.set("qrlink", link); app.open("qr");
+  } catch (x) { app.toast("Couldn't make the QR code: " + why(x)); }
+});
+
 app.on("open", () => { refresh(); });
 app.on("refresh", () => { refresh(); });            // for skins that show the videos on their own pages
 app.on("setting", (name) => { if (!name || name === "shorts" || (name && name.id === "shorts")) refresh(true); });
-["status", "query", "resultsnote", "channelnote", "any", "hasfollowed", "haschannels", "hasvideos", "haschannelvideos", "following", "playing", "hasmore", "morenote", "morename"].forEach((n) => app.set(n, ""));
+["status", "query", "resultsnote", "channelnote", "any", "hasfollowed", "haschannels", "hasvideos", "haschannelvideos", "following", "playing", "qrready", "qrlink", "hasmore", "morenote", "morename"].forEach((n) => app.set(n, ""));
 app.set("followtext", "Follow");
 loaded.then(() => { redraw(); app.set("ready", "yes"); });
 

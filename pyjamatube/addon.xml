@@ -1,8 +1,9 @@
-<addon id="pyjamatube" name="PyjamaTube" version="1.4" author="DanaramaPyjama" api="1">
+<addon id="pyjamatube" name="PyjamaTube" version="1.5" author="DanaramaPyjama" api="1">
   <summary>Follow YouTube channels without an account, and play their videos in Realfin.</summary>
   <tab window="main" icon="play" label="PyjamaTube"/>
   <row list="home" title="YouTube" style="landscape"/>
   <player id="more" label="More Videos" icon="button-more.png"/>
+  <player id="qr" label="QR Code" icon="button-qr.png"/>
   <setting id="sponsors" type="choice" label="Skip sponsors (SponsorBlock)" description="Viewers send in the times, so not every video has them. SponsorBlock isn't told which video you're watching." default="off">
     <option value="off" label="Off"/>
     <option value="sponsor" label="Sponsors"/>
