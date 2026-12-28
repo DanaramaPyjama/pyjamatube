@@ -1,6 +1,5 @@
 <!--
-  PyjamaTube.xml: everything you can see in PyjamaTube. To make a style, change this file, colors.xml and fonts.xml.
-  THEMING.md lists what each page can show, and the few things that have to stay.
+  PyjamaTube.xml: everything you can see in PyjamaTube.
 -->
 <includes>
   <!-- Behind every page. -->

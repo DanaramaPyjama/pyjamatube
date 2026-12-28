@@ -61,23 +61,11 @@ A version of Realfin whose add-ons can play their own playlists (`app.play` with
 
 ---
 
-# For skin makers
+# Buttons for your skin
 
-PyjamaTube has its own pages, so it works in any skin with no changes. These make it fit in better. [Skimpy Pyjamas](https://github.com/DanaramaPyjama/skimpy-pyjamas) is a working example of everything here.
+Realfin's built-in player gets the More Videos and QR Code buttons by itself. You only need to add them if your skin has its own `player` window. All of these hide themselves when they don't apply.
 
-| To | Use |
-| --- | --- |
-| Know that it's on | `!String.IsEmpty(Addon.Info(pyjamatube.ready))` |
-| Open it | `ActivateWindow(addon.pyjamatube)` |
-| Show the newest videos on a page of yours | `<content>Addon(pyjamatube.latest)</content>` |
-| Check for new videos | `RunScript(pyjamatube.refresh)` |
-| Know that an add-on's video is playing | `!Player.IsLibraryItem` |
-| Know that it's one of PyjamaTube's | `!String.IsEmpty(Addon.Info(pyjamatube.playing))` |
-| Open more from the same channel, over the video | `RunScript(pyjamatube.more)` |
-
-## Home
-
-A button that's only there when the add-on is on:
+**Home.** Opens PyjamaTube:
 
 ```xml
 <control type="button" id="904">
@@ -87,15 +75,7 @@ A button that's only there when the add-on is on:
 </control>
 ```
 
-The row on Home is a normal row called `YouTube`, so your `home` window already shows it. Its titles are long and usually written on the picture too. To leave them off the cards:
-
-```xml
-<visible>!String.IsEqual(Row.Title,YouTube)</visible>
-```
-
-## Realfin's player
-
-Videos play in Realfin's own player, with its usual controls, qualities and subtitles. Realfin's built-in player gets a More Videos button by itself. If your skin has its own `player` window, add one:
+**The player: more from the same channel.** In the `player` window, with your other buttons:
 
 ```xml
 <control type="button" id="611">
@@ -104,27 +84,14 @@ Videos play in Realfin's own player, with its usual controls, qualities and subt
 </control>
 ```
 
-Also hide anything that only makes sense for a title in the library, such as a cast list or an MDBList button:
+**The player: a QR code of the video.**
 
 ```xml
-<visible>Player.IsLibraryItem</visible>
+<control type="button" id="613">
+  <visible>!Player.IsLibraryItem + !String.IsEmpty(Addon.Info(pyjamatube.qrready))</visible>
+  <onclick>RunScript(pyjamatube.qr)</onclick>
+</control>
 ```
-
-If a button opens one of those, stop it there too:
-
-```xml
-<ondown condition="!Player.IsLibraryItem">noop</ondown>
-```
-
-## The hold-OK menu
-
-The channels and settings menus are Realfin's own, so your `contextmenu` window draws them. `ListItem.Art(thumb)` is a channel's logo, and is empty for everything else.
-
-## Its pages
-
-A skin can replace any of its four pages, and the add-on doesn't need to change. Name a window `addon.pyjamatube.main`, `.results`, `.channel` or `.more`. Pages you leave alone keep the add-on's look.
-
-[THEMING.md](pyjamatube/THEMING.md) lists what each page can show. For a finished one, see [`PyjamaTube.xml`](https://github.com/DanaramaPyjama/skimpy-pyjamas/blob/main/skimpy-pyjamas/PyjamaTube.xml) in Skimpy Pyjamas.
 
 ---
 
