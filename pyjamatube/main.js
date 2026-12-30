@@ -1,4 +1,4 @@
-// PyjamaTube 1.8: follow YouTube channels without an account, and play their videos in Realfin.
+// PyjamaTube 1.0.0: follow YouTube channels without an account, and play their videos in Realfin.
 // Asking YouTube for a video follows AIOStreams (github.com/Viren070/AIOStreams, packages/web/src/lib/hosts/youtube.ts),
 // which is under the GNU AGPL v3, so this add-on is too.
 const FRESH = 15 * 60000, PER_CHANNEL = 15, LATEST = 100;
@@ -13,7 +13,7 @@ const loaded = (async () => {
   try { followed = (await app.storage.get("followed")) || []; history = (await app.storage.get("history")) || {}; feeds = (await app.storage.get("feeds")) || {}; lengths = (await app.storage.get("lengths")) || {}; prefs = Object.assign(prefs, (await app.storage.get("prefs")) || {}); } catch (_) {}
 })();
 // What's chosen with the settings button.
-let prefs = { size: 1080, hdr: false, sound: "original", home: true };
+let prefs = { size: 1080, hdr: false, sound: "original", home: true, scope: "all", show: "all" };
 const save = (name, value) => Promise.resolve(app.storage.set(name, value)).catch(() => {});
 function saveHistory() {
   const keep = Object.entries(history).sort((a, b) => b[1].at - a[1].at).slice(0, 300);
@@ -80,9 +80,18 @@ async function feed(channel) {
   }
   throw new Error(last);
 }
+// The search box on a channel's own page, which goes back further than its newest videos. YouTube says where it is on every channel's page; this is where it was last.
+let searchTab = "EgZzZWFyY2jyBgQKAloA";
+const boxIn = (d) => findAll(d, (k) => k === "expandableTabRenderer")[0];
+async function searchIn(c, text) {
+  const d = await tube("browse", { browseId: c.id, query: text, params: searchTab }), box = boxIn(d);
+  if (box && box.selected === false) throw new Error("YouTube opened a different page");
+  return videosIn(d).map((v) => Object.assign(v, { channel: c.name || v.channel, cid: c.id }));
+}
 async function channelPage(channel) {               // about 30 videos with their lengths; the feed if that fails
   try {
     const d = await tube("browse", { browseId: channel.id, params: "EgZ2aWRlb3PyBgQKAjoA" }), about = findAll(d, (k) => k === "channelMetadataRenderer")[0] || {};
+    const box = boxIn(d), tab = box && box.endpoint && box.endpoint.browseEndpoint && box.endpoint.browseEndpoint.params; if (tab) searchTab = decodeURIComponent(tab);
     if (about.title) channel.name = about.title;
     const pic = about.avatar && about.avatar.thumbnails && about.avatar.thumbnails[0]; if (pic && !channel.pic) channel.pic = web(pic.url);
     const videos = videosIn(d).map((v) => Object.assign(v, { channel: channel.name, cid: channel.id }));
@@ -118,13 +127,29 @@ const pick = (list) => (item) => { const v = list().find((x) => x.id === (item &
 const byName = (a, b) => { const x = a.name.toLowerCase(), y = b.name.toLowerCase(); return x < y ? -1 : x > y ? 1 : 0; };
 app.list("latest", () => latest.map((v) => card(v)), { style: "landscape", onSelect: pick(() => latest) });
 app.list("channels", () => followed.slice().sort(byName).map((c) => ({ id: c.id, title: c.name, thumb: c.pic || undefined })), { style: "poster", onSelect: (i) => { const c = followed.find((x) => x.id === (i && i.id)); if (c) openChannel(c); } });
+const isWatched = (v) => Boolean(history[v.id] && history[v.id].done);
+// Everything that's been watched, the last one first. Not only what's still in the channels' lists, as those are just the newest.
+function seenAll() {
+  const known = {}; everything.forEach((v) => { known[v.id] = v; });
+  return Object.keys(history).filter((id) => history[id].done && (known[id] || history[id].title)).sort((a, b) => history[b].at - history[a].at).map((id) => known[id] || { id, title: history[id].title, channel: history[id].channel || "", cid: history[id].cid || "" });
+}
+const SHOW = { all: "All videos", unwatched: "Unwatched", watched: "Watched" };
+app.on("filter", async () => {
+  await loaded;
+  const row = await app.menu("Show", Object.keys(SHOW).map((k) => ({ title: SHOW[k] + (k === prefs.show ? "  ✓" : ""), show: k })));
+  if (!row || !SHOW[row.show] || row.show === prefs.show) return;
+  prefs.show = row.show; save("prefs", prefs); redraw();
+});
 function redraw() {
   everything = followed.reduce((all, c) => all.concat((feeds[c.id] && feeds[c.id].videos) || []), []).sort((a, b) => b.at - a.at);
-  latest = everything.slice(0, LATEST);
+  latest = (prefs.show === "unwatched" ? everything.filter((v) => !isWatched(v)) : prefs.show === "watched" ? seenAll() : everything).slice(0, LATEST);
+  const some = followed.length > 0 || Object.keys(history).length > 0;
   app.set("any", latest.length ? "yes" : ""); app.set("hasfollowed", followed.length ? "yes" : "");
+  app.set("canfilter", some ? "yes" : ""); app.set("filter", some && prefs.show !== "all" ? SHOW[prefs.show] : "");
+  app.set("mainnote", latest.length ? "" : prefs.show === "watched" && some ? "Nothing watched yet." : everything.length ? "You've watched them all." : "Search for a channel, open it and press Follow. Its newest videos will show here.");
   ["home", "latest", "channels", "foundvideos", "channelvideos"].forEach((n) => app.refresh(n));
 }
-const unwatched = () => everything.filter((v) => !(history[v.id] && history[v.id].done)).slice(0, 20);
+const unwatched = () => everything.filter((v) => !isWatched(v)).slice(0, 20);
 let loading = false, checked = 0;
 // The row on Home: the 20 newest that haven't been watched. It checks for new videos every half hour, and shows what it already has meanwhile.
 // It takes its time when Realfin starts: a row that's there before the others takes the highlight, and Home then opens scrolled down to it.
@@ -187,23 +212,53 @@ function showFound(note) {
   app.refresh("foundchannels"); app.refresh("foundvideos");
 }
 app.on("search", async () => {
+  await loaded;
   let text;
   try { text = clean(await app.input("Search YouTube")); } catch (x) { app.toast("The text box didn't open: " + why(x)); return; }
   if (!text) return;
   const link = videoIn(text);
   if (link) return play({ id: link, title: "", channel: "", cid: "" });
-  const mine = ++search;
-  foundChannels = []; foundVideos = []; app.set("query", text); showFound("Searching…");
-  app.open("results");
+  asked = text; const going = look(); app.open("results"); return going;
+});
+let asked = "";
+const plain = (x) => clean(x).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+async function look() {
+  const text = asked, mine = ++search, only = prefs.scope === "followed" && followed.length > 0;
+  foundChannels = []; foundVideos = []; app.set("query", text);
+  app.set("scopetext", followed.length ? WHERE[only ? "followed" : "all"] : "");
+  showFound("Searching…");
+  if (only) return lookInMine(text, mine);
   const got = await Promise.all([tube("search", { query: text, params: "EgIQAg==" }).then(channelsIn), tube("search", { query: text, params: "EgIQAQ==" }).then(videosIn)].map((x) => x.catch((e) => e)));
   if (mine !== search) return;
   foundChannels = Array.isArray(got[0]) ? got[0].slice(0, 12) : []; foundVideos = Array.isArray(got[1]) ? got[1].slice(0, 40) : [];
   const wrong = got.find((x) => !Array.isArray(x));
   showFound(foundChannels.length || foundVideos.length ? "" : wrong ? "Search didn't work: " + why(wrong) : "Nothing found.");
+}
+// Only the channels that are followed: each one is asked in turn, five at a time. Titles with the most of the words come first, then each channel's best match, its second, and so on.
+async function lookInMine(text, mine) {
+  const list = followed.slice(), all = [], parts = plain(text).split(/\s+/).filter(Boolean);
+  let next = 0, done = 0, wrong = null, failed = 0;
+  const worker = async () => { while (next < list.length && mine === search) { const c = list[next++];
+    try { (await searchIn(c, text)).slice(0, 12).forEach((v, i) => { const title = plain(v.title); all.push({ v, i, hits: parts.filter((p) => title.includes(p)).length }); }); } catch (x) { wrong = x; failed++; }
+    done++; if (mine === search && done < list.length) app.set("resultsnote", "Searching… " + done + " of " + list.length + " channels"); } };
+  await Promise.all([worker(), worker(), worker(), worker(), worker()]);
+  if (mine !== search) return;
+  if (failed) { try { console.log("PyjamaTube: search failed on " + failed + " of " + list.length + " channels: " + why(wrong)); } catch (_) {} }
+  foundChannels = list.filter((c) => { const n = plain(c.name); return parts.length && parts.every((p) => n.includes(p)); }).sort(byName).slice(0, 12);
+  foundVideos = all.sort((a, b) => b.hits - a.hits || a.i - b.i).slice(0, 60).map((x) => x.v);
+  showFound(foundChannels.length || foundVideos.length ? "" : failed === list.length ? "Search didn't work: " + why(wrong) : "Nothing found in the channels you follow.");
+}
+const WHERE = { all: "All of YouTube", followed: "Channels I follow" };
+app.on("scope", async () => {                       // the same search, somewhere else
+  await loaded; if (!asked || !followed.length) return;
+  const now = prefs.scope === "followed" ? "followed" : "all";
+  const row = await app.menu("Search in", Object.keys(WHERE).map((k) => ({ title: WHERE[k] + (k === now ? "  ✓" : ""), scope: k })));
+  if (!row || !WHERE[row.scope] || row.scope === now) return;
+  prefs.scope = row.scope; save("prefs", prefs); look();
 });
 
 // ---------- One channel
-let channel = null, channelVideos = [];
+let channel = null, channelVideos = [], channelAsk = 0;
 app.list("channelvideos", () => channelVideos.map((v) => card(v, { inChannel: true })), { style: "landscape", onSelect: pick(() => channelVideos) });
 function showChannel(note) {
   app.set("channel", channel.name || "Channel"); app.set("following", isFollowed(channel.id) ? "yes" : ""); app.set("followtext", isFollowed(channel.id) ? "Following" : "Follow");
@@ -211,11 +266,25 @@ function showChannel(note) {
 }
 async function openChannel(c) {
   const mine = channel = { id: c.id, name: c.name, pic: c.pic };
-  channelVideos = []; showChannel("Loading the videos…");
-  app.open("channel");
-  try { const got = await channelPage(mine); if (channel !== mine) return; channelVideos = got; showChannel(got.length ? "" : "This channel has no videos to show."); }
-  catch (x) { if (channel === mine) showChannel("Couldn't load the videos: " + why(x)); }
+  const going = newest(mine); app.open("channel"); return going;
 }
+async function newest(mine) {
+  const ask = ++channelAsk, still = () => channel === mine && ask === channelAsk;
+  channelVideos = []; app.set("channelquery", ""); showChannel("Loading the videos…");
+  try { const got = await channelPage(mine); if (!still()) return; channelVideos = got; showChannel(got.length ? "" : "This channel has no videos to show."); }
+  catch (x) { if (still()) showChannel("Couldn't load the videos: " + why(x)); }
+}
+app.on("newest", () => { if (channel) newest(channel); });
+app.on("searchchannel", async () => {
+  const mine = channel; if (!mine) return;
+  let text;
+  try { text = clean(await app.input("Search " + (mine.name || "this channel"))); } catch (x) { app.toast("The text box didn't open: " + why(x)); return; }
+  if (!text || channel !== mine) return;
+  const ask = ++channelAsk, still = () => channel === mine && ask === channelAsk;
+  channelVideos = []; app.set("channelquery", "Results for “" + text + "”"); showChannel("Searching…");
+  try { const got = await searchIn(mine, text); if (!still()) return; channelVideos = got.slice(0, 60); showChannel(got.length ? "" : "Nothing found on this channel."); }
+  catch (x) { if (still()) showChannel("Search didn't work: " + why(x)); }
+});
 app.on("follow", async () => {
   const c = channel; if (!c) return;
   await loaded;

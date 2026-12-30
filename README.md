@@ -19,9 +19,12 @@ By DanaramaPyjama. Not made by or connected to YouTube or Google.
 
 You can also type a YouTube link into Search to play it.
 
+**Searching what you follow:** on the results page, the filter button switches the same search between **All of YouTube** and **Channels I follow**. It's remembered for next time. To search one channel, open it and choose **Search**.
+
 ## What it does
 
 - **Newest videos** from every channel you follow, in one grid.
+- **A filter** for all of them, only the ones you haven't watched, or everything you've watched.
 - **A YouTube row on Home** with the 20 newest you haven't watched. You can turn it off.
 - **Resume and watched marks**, kept on this device. Hold OK on a video to change them.
 - **More from this channel**, in a strip over the video, newest first. Press the More Videos button in the player.

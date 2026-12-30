@@ -231,7 +231,7 @@
       <control type="label">
         <left>80</left>
         <top>48</top>
-        <width>1220</width>
+        <width>1140</width>
         <height>60</height>
         <align>left</align>
         <aligny>center</aligny>
@@ -240,10 +240,22 @@
         <label>PyjamaTube</label>
         <visible>!Container(41).HasFocus</visible>
       </control>
+      <control type="label">
+        <left>80</left>
+        <top>112</top>
+        <width>1140</width>
+        <height>34</height>
+        <align>left</align>
+        <aligny>center</aligny>
+        <font>small</font>
+        <textcolor>grey</textcolor>
+        <label>$INFO[Addon.Info(filter)]</label>
+        <visible>!Container(41).HasFocus</visible>
+      </control>
       <control type="textbox">
         <left>80</left>
         <top>30</top>
-        <width>1220</width>
+        <width>1140</width>
         <height>96</height>
         <aligny>bottom</aligny>
         <font>hero</font>
@@ -256,7 +268,7 @@
       <control type="label">
         <left>80</left>
         <top>130</top>
-        <width>1220</width>
+        <width>1140</width>
         <height>34</height>
         <align>left</align>
         <aligny>center</aligny>
@@ -266,9 +278,9 @@
         <visible>Container(41).HasFocus</visible>
       </control>
       <control type="grouplist" id="10">
-        <left>1320</left>
+        <left>1240</left>
         <top>48</top>
-        <width>520</width>
+        <width>600</width>
         <height>60</height>
         <orientation>horizontal</orientation>
         <align>right</align>
@@ -291,6 +303,18 @@
           <visible>!String.IsEmpty(Addon.Info(hasfollowed))</visible>
           <onclick>RunScript(channels)</onclick>
         </include>
+        <control type="button" id="14">
+          <width>60</width>
+          <height>60</height>
+          <radius>30</radius>
+          <icon size="26">filter</icon>
+          <color>fill</color>
+          <focuscolor>focus</focuscolor>
+          <textcolor>text</textcolor>
+          <focusedcolor>onfocus</focusedcolor>
+          <visible>!String.IsEmpty(Addon.Info(canfilter))</visible>
+          <onclick>RunScript(filter)</onclick>
+        </control>
         <control type="button" id="13">
           <width>60</width>
           <height>60</height>
@@ -323,7 +347,7 @@
         <aligny>center</aligny>
         <font>body</font>
         <textcolor>grey</textcolor>
-        <label>Search for a channel, open it and press Follow. Its newest videos will show here.</label>
+        <label>$INFO[Addon.Info(mainnote)]</label>
         <visible>String.IsEmpty(Addon.Info(any)) + String.IsEmpty(Addon.Info(status))</visible>
       </control>
       <control type="panel" id="41">
@@ -354,7 +378,7 @@
       <control type="label">
         <left>80</left>
         <top>48</top>
-        <width>1220</width>
+        <width>960</width>
         <height>60</height>
         <align>left</align>
         <aligny>center</aligny>
@@ -366,7 +390,7 @@
       <control type="textbox">
         <left>80</left>
         <top>30</top>
-        <width>1220</width>
+        <width>960</width>
         <height>96</height>
         <aligny>bottom</aligny>
         <font>hero</font>
@@ -379,7 +403,7 @@
       <control type="label">
         <left>80</left>
         <top>130</top>
-        <width>1220</width>
+        <width>960</width>
         <height>34</height>
         <align>left</align>
         <aligny>center</aligny>
@@ -391,7 +415,7 @@
       <control type="textbox">
         <left>80</left>
         <top>30</top>
-        <width>1220</width>
+        <width>960</width>
         <height>96</height>
         <aligny>bottom</aligny>
         <font>hero</font>
@@ -404,7 +428,7 @@
       <control type="label">
         <left>80</left>
         <top>130</top>
-        <width>1220</width>
+        <width>960</width>
         <height>34</height>
         <align>left</align>
         <aligny>center</aligny>
@@ -414,9 +438,9 @@
         <visible>Container(42).HasFocus</visible>
       </control>
       <control type="grouplist" id="10">
-        <left>1400</left>
+        <left>1080</left>
         <top>48</top>
-        <width>440</width>
+        <width>760</width>
         <height>60</height>
         <orientation>horizontal</orientation>
         <align>right</align>
@@ -432,6 +456,13 @@
           <param name="icon" value="search"/>
           <param name="text" value="Search again"/>
           <onclick>RunScript(search)</onclick>
+        </include>
+        <include content="PillButton">
+          <param name="id" value="12"/>
+          <param name="icon" value="filter"/>
+          <param name="text" value="$INFO[Addon.Info(scopetext)]"/>
+          <visible>!String.IsEmpty(Addon.Info(scopetext))</visible>
+          <onclick>RunScript(scope)</onclick>
         </include>
       </control>
       <control type="label">
@@ -509,7 +540,7 @@
       <control type="label">
         <left>80</left>
         <top>48</top>
-        <width>1220</width>
+        <width>860</width>
         <height>60</height>
         <align>left</align>
         <aligny>center</aligny>
@@ -518,10 +549,22 @@
         <label>$INFO[Addon.Info(channel)]</label>
         <visible>!Container(41).HasFocus</visible>
       </control>
+      <control type="label">
+        <left>80</left>
+        <top>112</top>
+        <width>860</width>
+        <height>34</height>
+        <align>left</align>
+        <aligny>center</aligny>
+        <font>small</font>
+        <textcolor>grey</textcolor>
+        <label>$INFO[Addon.Info(channelquery)]</label>
+        <visible>!Container(41).HasFocus</visible>
+      </control>
       <control type="textbox">
         <left>80</left>
         <top>30</top>
-        <width>1220</width>
+        <width>860</width>
         <height>96</height>
         <aligny>bottom</aligny>
         <font>hero</font>
@@ -534,7 +577,7 @@
       <control type="label">
         <left>80</left>
         <top>130</top>
-        <width>1220</width>
+        <width>860</width>
         <height>34</height>
         <align>left</align>
         <aligny>center</aligny>
@@ -544,9 +587,9 @@
         <visible>Container(41).HasFocus</visible>
       </control>
       <control type="grouplist" id="10">
-        <left>1400</left>
+        <left>980</left>
         <top>48</top>
-        <width>440</width>
+        <width>860</width>
         <height>60</height>
         <orientation>horizontal</orientation>
         <align>right</align>
@@ -561,6 +604,20 @@
           <param name="icon" value="$VAR[FollowIcon]"/>
           <param name="text" value="$INFO[Addon.Info(followtext)]"/>
           <onclick>RunScript(follow)</onclick>
+        </include>
+        <include content="PillButton">
+          <param name="id" value="12"/>
+          <param name="icon" value="search"/>
+          <param name="text" value="Search"/>
+          <onclick>RunScript(searchchannel)</onclick>
+        </include>
+        <include content="PillButton">
+          <param name="id" value="13"/>
+          <param name="icon" value="replay"/>
+          <param name="text" value="Newest videos"/>
+          <visible>!String.IsEmpty(Addon.Info(channelquery))</visible>
+          <onclick>SetFocus(12)</onclick>
+          <onclick>RunScript(newest)</onclick>
         </include>
       </control>
       <control type="label">
