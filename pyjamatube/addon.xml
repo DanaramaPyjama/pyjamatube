@@ -1,4 +1,4 @@
-<addon id="pyjamatube" name="PyjamaTube" version="1.5" author="DanaramaPyjama" api="1">
+<addon id="pyjamatube" name="PyjamaTube" version="1.8" author="DanaramaPyjama" api="1">
   <summary>Follow YouTube channels without an account, and play their videos in Realfin.</summary>
   <tab window="main" icon="play" label="PyjamaTube"/>
   <row list="home" title="YouTube" style="landscape"/>

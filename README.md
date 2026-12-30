@@ -26,6 +26,7 @@ You can also type a YouTube link into Search to play it.
 - **Resume and watched marks**, kept on this device. Hold OK on a video to change them.
 - **More from this channel**, in a strip over the video, newest first. Press the More Videos button in the player.
 - **Open it on your phone.** Press the QR Code button in the player and scan the code. It's made on your TV, so no website is told what you're watching.
+- **Chapters**, in Realfin's own chapter list and seek bar, with YouTube's pictures. Not every video has them.
 - **Sponsor skipping**, if you turn it on.
 - **Subtitles** in English and the video's own language, when YouTube provides them.
 
@@ -57,7 +58,7 @@ YouTube doesn't officially support playing its videos this way. Changes on YouTu
 
 ## Needs
 
-A version of Realfin whose add-ons can play their own playlists (`app.play` with `playlist`). There's no helper or server to run.
+A version of Realfin whose add-ons can play their own playlists (`app.play` with `playlist`). Chapters need one with `app.player.update`; without it, everything else still works. There's no helper or server to run.
 
 ---
 

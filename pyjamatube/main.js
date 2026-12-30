@@ -1,4 +1,4 @@
-// PyjamaTube 1.5: follow YouTube channels without an account, and play their videos in Realfin.
+// PyjamaTube 1.8: follow YouTube channels without an account, and play their videos in Realfin.
 // Asking YouTube for a video follows AIOStreams (github.com/Viren070/AIOStreams, packages/web/src/lib/hosts/youtube.ts),
 // which is under the GNU AGPL v3, so this add-on is too.
 const FRESH = 15 * 60000, PER_CHANNEL = 15, LATEST = 100;
@@ -268,7 +268,7 @@ async function find(video) {
       if (about.isLive) throw new Error("live videos don't work yet");
       if (!data.hlsManifestUrl) throw new Error("YouTube gave no address for it");
       const own = (data.adaptiveFormats || []).map((f) => f.audioTrack).find((t) => t && t.audioIsDefault);
-      return { url: data.hlsManifestUrl, title: about.title, channel: about.author, cid: about.channelId, dur: Number(about.lengthSeconds) || 0, captions: ((a.captions && a.captions.playerCaptionsTracklistRenderer) || {}).captionTracks || [], language: own && own.id ? own.id.split(".")[0] : "" };
+      return { url: data.hlsManifestUrl, title: about.title, channel: about.author, cid: about.channelId, dur: Number(about.lengthSeconds) || 0, about: about.shortDescription || "", captions: ((a.captions && a.captions.playerCaptionsTracklistRenderer) || {}).captionTracks || [], language: own && own.id ? own.id.split(".")[0] : "" };
     }
     said = state.reason || state.status || "no answer";
     visitor = a.responseContext && a.responseContext.visitorData;
@@ -400,6 +400,39 @@ function planSkip() {
   }, Math.max(0, (next.from - pos) * 1000));
 }
 
+// ---------- Chapters, for Realfin's own chapter list and seek bar. YouTube's list has a picture for each, and its automatic ones. If it doesn't come, the times in the description do.
+const seconds = (x) => x.split(":").reduce((a, n) => a * 60 + Number(n), 0);
+function tidy(list, dur) {                           // in order, one for each time, inside the video. Realfin needs at least two
+  const at = {}, out = list.filter((c) => c.title && c.start >= 0 && !(dur > 0 && c.start >= dur) && !at[c.start] && (at[c.start] = true)).sort((a, b) => a.start - b.start).slice(0, 500);
+  return out.length > 1 ? out : [];
+}
+function written(about, dur) {                       // as YouTube reads them: at least three, from 0:00, each later than the last
+  const out = [];
+  String(about).split(/\r?\n/).forEach((line) => {
+    const first = line.match(/^[^\p{L}\p{N}]*(\d{1,2}(?::\d\d){1,2})(?!\d)[^\p{L}\p{N}"'(]*(.+)$/u), last = !first && line.match(/^(.+?)[^\p{L}\p{N}"'!?)]+(\d{1,2}(?::\d\d){1,2})\W*$/u);
+    const c = first ? { title: clean(first[2]), start: seconds(first[1]) } : last ? { title: clean(last[1]), start: seconds(last[2]) } : null;
+    if (c && c.title && (out.length ? c.start > out[out.length - 1].start : c.start === 0)) out.push(c);
+  });
+  return out.length > 2 ? tidy(out, dur) : [];
+}
+async function listed(id, dur) {
+  const data = await tube("next", { videoId: id }), all = [];
+  const pic = (x) => { const p = ((x && x.thumbnails) || []).slice().sort((a, b) => (b.width || 0) - (a.width || 0))[0], url = p && p.url ? p.url.replace(/^\/\//, "https://") : ""; return /^https:\/\/i\.ytimg\.com\//.test(url) ? url : ""; };
+  const add = (key, list) => { if (list.length > 1) all.push({ auto: /auto/i.test(key), list }); };
+  const one = (title, start, image) => Object.assign({ title: words(title), start }, image ? { image } : {});
+  // on the seek bar
+  findAll(data, (k) => k === "markersMap").forEach((map) => (Array.isArray(map) ? map : []).forEach((m) => {
+    if (/CHAPTERS/.test(m.key)) add(m.key, ((m.value && m.value.chapters) || []).map((c) => c.chapterRenderer).filter(Boolean).map((c) => one(c.title, Math.floor((Number(c.timeRangeStartMillis) || 0) / 1000), pic(c.thumbnail))));
+  }));
+  // and in the panel beside the video
+  findAll(data, (k) => k === "engagementPanelSectionListRenderer").forEach((p) => {
+    const name = String(p.panelIdentifier || p.targetId || ""); if (!/chapters/.test(name)) return;
+    add(name, findAll(p, (k) => k === "macroMarkersListItemRenderer").filter((c) => TIME.test(words(c.timeDescription))).map((c) => one(c.title, seconds(words(c.timeDescription)), pic(c.thumbnail))));
+  });
+  const hand = all.filter((x) => !x.auto), best = (hand.length ? hand : all).map((x) => tidy(x.list, dur)).sort((a, b) => b.length - a.length || b.filter((c) => c.image).length - a.filter((c) => c.image).length)[0];
+  return best || [];
+}
+
 let playing = null, starting = false;
 function nowPlaying(x) { playing = x; app.set("playing", x ? "yes" : ""); app.set("qrready", x ? "yes" : ""); if (!x) planSkip(); }
 async function play(v, fromStart) {
@@ -408,6 +441,9 @@ async function play(v, fromStart) {
   try {
     await loaded;
     say("Opening " + (v.title || "the video") + "…");
+    const can = Boolean(app.player && typeof app.player.update === "function");      // an older Realfin can't show them
+    let theirs = null;
+    const asked = can ? listed(v.id, 0).then((c) => { theirs = c; }, (x) => { theirs = []; try { console.log("PyjamaTube: no chapters: " + why(x)); } catch (_) {} }) : null;
     const found = await find(v.id);
     const skips = sponsors(v.id, found.dur).catch((x) => { try { console.log("PyjamaTube: no sponsor times: " + why(x)); } catch (_) {} return []; });
     const ready = async () => await playlist(found) || playlist(await find(v.id), true);
@@ -416,11 +452,15 @@ async function play(v, fromStart) {
     const what = { playlist: list, title: found.title || v.title, subtitle: found.channel || v.channel, headers: { "User-Agent": AGENT } };
     if (subs.length) what.subtitles = subs;
     if (from) what.from = from;
+    const own = can ? written(found.about, found.dur) : [], fits = () => { const c = tidy(theirs || [], found.dur); return c.length ? c : own; }, first = can ? fits() : [];
+    if (first.length) what.chapters = first;
+    const late = can && theirs === null;             // YouTube's list hasn't come yet
     if (playing) saveHistory();                      // one video straight after another
     const mine = { id: v.id, title: what.title, channel: what.subtitle, cid: found.cid || v.cid, dur: found.dur, from, saved: 0, since: Date.now() };
     seen = { pos: 0, at: 0, state: "" }; nowPlaying(mine); planSkip();
     skips.then((s) => { mine.skips = s; if (playing === mine) planSkip(); });
     try { await app.play(what); } catch (x) { if (playing === mine) nowPlaying(null); throw x; }
+    if (late) asked.then(async () => { const c = fits(); if (playing === mine && c !== own && c.length) await app.player.update({ chapters: c }); }).catch((x) => { try { console.log("PyjamaTube couldn't add the chapters: " + why(x)); } catch (_) {} });
     later(() => { if (playing === mine) others().catch(() => {}); }, 5000);      // so the strip is ready when it's asked for
   } catch (x) { app.toast("Couldn't play it: " + why(x)); }
   starting = false;
