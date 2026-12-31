@@ -1,4 +1,4 @@
-// PyjamaTube 1.0.0: follow YouTube channels without an account, and play their videos in Realfin.
+// PyjamaTube 1.0.3: follow YouTube channels without an account, and play their videos in Realfin.
 // Asking YouTube for a video follows AIOStreams (github.com/Viren070/AIOStreams, packages/web/src/lib/hosts/youtube.ts),
 // which is under the GNU AGPL v3, so this add-on is too.
 const FRESH = 15 * 60000, PER_CHANNEL = 15, LATEST = 100;

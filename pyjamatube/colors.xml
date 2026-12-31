@@ -6,6 +6,8 @@
   <color name="focus">FFFFFFFF</color>
   <color name="onfocus">FF000000</color>
   <color name="fill">26FFFFFF</color>
+  <color name="navglass">33202127</color>
+  <color name="navedge">59FFFFFF</color>
   <color name="card">FF2B2D35</color>
   <color name="tileglow">F2FFFFFF</color>
   <color name="tileedge">D9FFFFFF</color>
